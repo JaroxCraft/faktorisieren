@@ -22,7 +22,9 @@ for (const chaos of [false, true]) {
         body: `<body style="margin:0"><iframe sandbox="allow-scripts" style="width:1300px;height:880px;border:0" src="./app.html${chaos ? '?chaos=1' : ''}"></iframe></body>`,
       }),
     );
-    await page.route('**/sandbox/app.html*', (r) => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(single, 'utf8') }));
+    await page.route('**/sandbox/app.html*', (r) =>
+      r.fulfill({ contentType: 'text/html', body: fs.readFileSync(single, 'utf8') }),
+    );
     await page.goto('./sandbox/outer.html');
     const frame = page.frameLocator('iframe');
     await expect(frame.locator('h1')).toHaveText('Übersicht');

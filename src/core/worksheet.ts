@@ -74,7 +74,8 @@ type Draft = Omit<WorksheetItem, 'n'>;
 /** Erzeugt die Aufgaben eines Blatts. Gleiche Optionen ergeben immer dieselben Aufgaben. */
 export function gItems(o: WorksheetOptions): WorksheetItem[] {
   return withSeed(o.seed * 7919 + o.n * 31 + o.max, () => {
-    const kinds: WorksheetKind[] = o.typ === 'mix' ? ['fakt', 'ausm', 'luecke', 'quad', 'fakt', 'det', 'zerl'] : [o.typ];
+    const kinds: WorksheetKind[] =
+      o.typ === 'mix' ? ['fakt', 'ausm', 'luecke', 'quad', 'fakt', 'det', 'zerl'] : [o.typ];
     const out: WorksheetItem[] = [],
       seen = new Set<string>();
     const gv = () => (o.vars ? pick(['x', 'a', 'b', 'y', 'm', 'n', 't', 'z']) : 'x');
@@ -96,8 +97,8 @@ export function gItems(o: WorksheetOptions): WorksheetItem[] {
     const make: Record<WorksheetKind, () => Draft> = {
       fakt() {
         const v = gv();
-        let [p, q] = gp(false);
-        if (o.sq && rand() < 0.15) q = p;
+        const [p, q0] = gp(false);
+        const q = o.sq && rand() < 0.15 ? p : q0;
         const b = p + q,
           c = p * q;
         return { k: 'fakt', key: `f${b},${c}`, v, p, q, b, c, QT: `${tri(v, b, c)} =`, AT: prod(v, p, q) };
@@ -116,11 +117,31 @@ export function gItems(o: WorksheetOptions): WorksheetItem[] {
         const r = rand();
         if (r < 0.55) {
           const p = sgn * a;
-          return { k: 'quad', key: `q${p}`, v, p, q: p, b: 2 * p, c: p * p, QT: `${tri(v, 2 * p, p * p)} =`, AT: prod(v, p, p) };
+          return {
+            k: 'quad',
+            key: `q${p}`,
+            v,
+            p,
+            q: p,
+            b: 2 * p,
+            c: p * p,
+            QT: `${tri(v, 2 * p, p * p)} =`,
+            AT: prod(v, p, p),
+          };
         }
         const p = sgn * (a - 1),
           q = sgn * (a + 1);
-        return { k: 'quad', key: `q${p},${q}`, v, p, q, b: p + q, c: p * q, QT: `${tri(v, p + q, p * q)} =`, AT: prod(v, p, q) };
+        return {
+          k: 'quad',
+          key: `q${p},${q}`,
+          v,
+          p,
+          q,
+          b: p + q,
+          c: p * q,
+          QT: `${tri(v, p + q, p * q)} =`,
+          AT: prod(v, p, q),
+        };
       },
       luecke() {
         const v = gv();
@@ -129,16 +150,49 @@ export function gItems(o: WorksheetOptions): WorksheetItem[] {
           c = p * q;
         const t = rand() < 0.5 ? 1 : 2;
         return t === 1
-          ? { k: 'luecke', lt: 1, key: `l1${p},${q}`, v, p, q, b, c, QT: `(${v} + ${p})(${v} + ☐) = ${v}² + ${b}${v} + ☐`, AT: `☐ = ${q}, ☐ = ${c}` }
-          : { k: 'luecke', lt: 2, key: `l2${p},${q}`, v, p, q, b, c, QT: `${v}² + ☐${v} + ${c} = (${v} + ${p})(${v} + ☐)`, AT: `☐ = ${b}, ☐ = ${q}` };
+          ? {
+              k: 'luecke',
+              lt: 1,
+              key: `l1${p},${q}`,
+              v,
+              p,
+              q,
+              b,
+              c,
+              QT: `(${v} + ${p})(${v} + ☐) = ${v}² + ${b}${v} + ☐`,
+              AT: `☐ = ${q}, ☐ = ${c}`,
+            }
+          : {
+              k: 'luecke',
+              lt: 2,
+              key: `l2${p},${q}`,
+              v,
+              p,
+              q,
+              b,
+              c,
+              QT: `${v}² + ☐${v} + ${c} = (${v} + ${p})(${v} + ☐)`,
+              AT: `☐ = ${b}, ☐ = ${q}`,
+            };
       },
       zerl() {
-        const pool = [12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 50, 54, 56, 60, 64, 72, 80, 84, 90, 96, 100].filter(
-          (c) => c <= Math.max(30, o.max * o.max),
-        );
+        const pool = [
+          12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 50, 54, 56, 60, 64, 72, 80, 84, 90, 96, 100,
+        ].filter((c) => c <= Math.max(30, o.max * o.max));
         const c = pick(pool);
         const all = pairsOf(c);
-        return { k: 'zerl', key: `z${c}`, v: 'x', p: 0, q: 0, b: 0, c, all, QT: `Alle Zerlegungen von ${c}`, AT: all.map((p) => `${p[0]} · ${p[1]}`).join(', ') };
+        return {
+          k: 'zerl',
+          key: `z${c}`,
+          v: 'x',
+          p: 0,
+          q: 0,
+          b: 0,
+          c,
+          all,
+          QT: `Alle Zerlegungen von ${c}`,
+          AT: all.map((p) => `${p[0]} · ${p[1]}`).join(', '),
+        };
       },
       det() {
         const v = gv();
@@ -161,7 +215,18 @@ export function gItems(o: WorksheetOptions): WorksheetItem[] {
           const z = pick(pairsOf(c).filter((x) => x[0] + x[1] !== b));
           cl = prod(v, z[0], z[1]);
         }
-        return { k: 'det', key: `d${b},${c},${ty}`, v, p, q, b, c, ok, QT: `${tri(v, b, c)} = ${cl}`, AT: ok ? 'Stimmt.' : `Stimmt nicht: ${prod(v, p, q)}` };
+        return {
+          k: 'det',
+          key: `d${b},${c},${ty}`,
+          v,
+          p,
+          q,
+          b,
+          c,
+          ok,
+          QT: `${tri(v, b, c)} = ${cl}`,
+          AT: ok ? 'Stimmt.' : `Stimmt nicht: ${prod(v, p, q)}`,
+        };
       },
     };
     for (let n = 0; n < o.n; n++) {

@@ -12,5 +12,9 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 900 } } },
     { name: 'mobile', use: { ...devices['Pixel 7'] }, grep: /@mobile/ },
   ],
-  webServer: { command: 'npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173/faktorisieren/', reuseExistingServer: !process.env.CI },
+  webServer: {
+    command: 'npx vite preview --port 4173 --strictPort',
+    url: 'http://localhost:4173/faktorisieren/',
+    reuseExistingServer: !process.env.CI,
+  },
 });

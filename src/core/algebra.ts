@@ -23,7 +23,8 @@ export const tri = (v: string, b: number, c: number): string => `${v}²${lin(v, 
 /** Binom (x + p) */
 export const bin = (v: string, p: number): string => `(${v}${sg(p)})`;
 /** Produkt (x + p)(x + q), bei p = q als Quadrat */
-export const prod = (v: string, p: number, q: number): string => (p === q ? `${bin(v, p)}²` : `${bin(v, p)}${bin(v, q)}`);
+export const prod = (v: string, p: number, q: number): string =>
+  p === q ? `${bin(v, p)}²` : `${bin(v, p)}${bin(v, q)}`;
 /** Alle Zerlegungen von c in zwei Faktoren a ≤ b. */
 export function pairsOf(c: number): [number, number][] {
   const o: [number, number][] = [];

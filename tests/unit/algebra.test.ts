@@ -27,8 +27,18 @@ describe('Schreibweise', () => {
 
 describe('pairsOf', () => {
   it('findet alle Zerlegungen genau einmal', () => {
-    expect(pairsOf(12)).toEqual([[1, 12], [2, 6], [3, 4]]);
-    expect(pairsOf(36)).toEqual([[1, 36], [2, 18], [3, 12], [4, 9], [6, 6]]);
+    expect(pairsOf(12)).toEqual([
+      [1, 12],
+      [2, 6],
+      [3, 4],
+    ]);
+    expect(pairsOf(36)).toEqual([
+      [1, 36],
+      [2, 18],
+      [3, 12],
+      [4, 9],
+      [6, 6],
+    ]);
     expect(pairsOf(13)).toEqual([[1, 13]]);
   });
   it('jede Zerlegung ergibt die Zahl', () => {

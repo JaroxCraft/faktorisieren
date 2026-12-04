@@ -1,4 +1,5 @@
 import { PATCHNOTES, VERSION } from '../content/patchnotes';
+import { REPO_URL } from '../core/constants';
 import { topbar } from '../app/router';
 import { app } from '../app/state';
 import { DAY } from '../core/constants';
@@ -44,7 +45,9 @@ export function viewSettings(): void {
    <section class="panel" id="codeP"><h2>Fortschritt-Code</h2><p class="note" style="margin:0">Funktioniert überall: Code kopieren, irgendwo ablegen und später hier wieder einfügen.</p>
      <div class="row"><button class="btn s quiet" data-cmd="showCode">${ic('copy')}Code erzeugen</button><button class="btn s quiet" data-cmd="loadCode">${ic('upload')}Code laden</button></div>
      <textarea id="codeT" class="codebox" rows="4" placeholder="FAKT3:…" aria-label="Fortschritt-Code" spellcheck="false"></textarea></section>
-   <section class="panel"><h2>Neuigkeiten <span class="note">v${VERSION}</span></h2><div class="news" tabindex="0" aria-label="Änderungen">${PATCHNOTES.map(([v, t, items]) => `<section><h3><span>v${v}</span>${t}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('')}</div></section>
+   <section class="panel"><h2>Projekt</h2><p class="note" style="margin:0">Der Quellcode ist öffentlich. Dort kannst du Fehler melden oder Ideen vorschlagen.</p>
+     <div class="row"><a class="btn s quiet" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${ic('github')}Auf GitHub ansehen</a></div></section>
+   <section class="panel"><h2>Neuigkeiten <span class="note">v${VERSION}</span></h2><div class="news" tabindex="0" aria-label="Änderungen">${PATCHNOTES.map(({ version: v, title: t, items }) => `<section><h3><span>v${v}</span>${t}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('')}</div></section>
    <section class="panel"><h2>Tastenkürzel</h2><div class="keys">${KEYS.map(
      ([k, l]) =>
        `<span>${k

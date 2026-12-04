@@ -118,10 +118,10 @@ export function createPopups(b: Base, audio: Audio, fx: Fx, say: Say) {
     need('.b1', d).focus();
   }
 
-  /* Patch notes (data from src/content/patchnotes.ts) */
+  /* Patch notes (data from src/content/patchnotes.json) */
   function notesPopup(): void {
     const sec = PATCHNOTES.map(
-      ([v, t, items], i) =>
+      ({ version: v, title: t, items }, i) =>
         `<section${i === 0 ? ' class="now"' : ''}><h3><span>v${v}</span>${t}${i === 0 ? ' <em>NEU</em>' : ''}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`,
     ).join('');
     const known = `<section><h3><span>?</span>Bekannt</h3><ul>${KNOWN_ISSUES.map((x) => `<li>${x}</li>`).join('')}</ul></section>`;

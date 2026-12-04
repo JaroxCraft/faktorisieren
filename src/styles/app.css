@@ -293,6 +293,29 @@ kbd {
   display: grid;
   gap: 10px;
 }
+.gh-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border-radius: 8px;
+  font:
+    500 14px Lexend,
+    sans-serif;
+  color: var(--mute);
+  text-decoration: none;
+}
+.gh-link:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gh-link:hover {
+    color: var(--ink);
+  }
+}
 .chaos-sw {
   all: unset;
   display: flex;
@@ -819,8 +842,9 @@ kbd {
   color: var(--mute);
 }
 .dl svg {
-  width: 11px;
-  height: 11px;
+  width: 16px;
+  height: 16px;
+  margin: -2px;
 }
 .bulletk {
   position: relative;

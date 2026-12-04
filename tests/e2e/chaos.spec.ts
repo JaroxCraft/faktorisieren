@@ -61,7 +61,7 @@ test('?chaos=1 shows ticker, Rechti, TV and patch notes', async ({ page }) => {
   await expect(page.locator('#c-rechti')).toBeVisible();
   await expect(page.locator('#c-tv')).toBeVisible();
   await expect(page.locator('.c-ctl button')).toHaveCount(3);
-  await expect(page.locator('#c-dlg h2')).toContainText('PATCHNOTES v5.0.0');
+  await expect(page.locator('#c-dlg h2')).toContainText('PATCHNOTES v5.1.0');
   await expect(page.locator('#c-dlg .c-pn section')).not.toHaveCount(0);
   await expect(page.locator('#c-dlg .c-pn')).toContainText('Bekannt');
   // Esc closes the popup

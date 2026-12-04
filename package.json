@@ -1,6 +1,6 @@
 {
   "name": "faktorisieren",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "Practice factorising quadratic trinomials: 7-level training, worksheet generator, learning stats and an optional chaos mode (German UI).",
   "scripts": {
     "dev": "vite",
@@ -17,6 +17,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
+    "@tabler/icons": "^3.55.0",
     "@types/bun": "^1.4.5",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",

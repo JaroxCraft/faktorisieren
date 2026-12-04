@@ -55,4 +55,4 @@ Every push to `main` runs `.github/workflows/deploy.yml`: checks, build, E2E tes
 
 ## Changelog
 
-The changelog lives in `src/content/patchnotes.ts` (German, shown in the app under Einstellungen → Neuigkeiten).
+The changelog lives in `src/content/patchnotes.json` (German, shown in the app under Einstellungen → Neuigkeiten).

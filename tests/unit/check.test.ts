@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'bun:test';
 
 import { app } from '../../src/app/state';
 import { checkProd, judge, parseProd } from '../../src/core/check';

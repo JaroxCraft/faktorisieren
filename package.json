@@ -4,20 +4,20 @@
   "description": "Practice factorising quadratic trinomials: 7-level training, worksheet generator, learning stats and an optional chaos mode (German UI).",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p . && vite build && vite build --mode single && node tools/copy-single.mjs",
+    "build": "tsc -p . && vite build && vite build --mode single && bun tools/copy-single.ts",
     "preview": "vite preview",
     "typecheck": "tsc -p .",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "bun test tests/unit",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
-    "@types/node": "^22.20.7",
+    "@types/bun": "^1.4.5",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.15.0",
@@ -25,8 +25,7 @@
     "typescript": "~6.0",
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.1",
-    "vite-plugin-singlefile": "^2.3.4",
-    "vitest": "^5.1.2"
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "private": true,
   "type": "module",
@@ -34,5 +33,6 @@
     "type": "git",
     "url": "https://github.com/JaroxCraft/faktorisieren.git"
   },
-  "homepage": "https://jaroxcraft.github.io/faktorisieren/"
+  "homepage": "https://jaroxcraft.github.io/faktorisieren/",
+  "packageManager": "bun@1.4.5"
 }

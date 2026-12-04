@@ -42,8 +42,8 @@ const chaosNodes = (page: Page) =>
 
 /** Waits for the patch notes popup and closes it (plus the cookie banner). */
 async function dismissIntro(page: Page) {
+  // Wait for both before closing: calmDown() also removes the cookie banner if it is already there
   await expect(page.locator('#c-dlg')).toHaveAttribute('open', '');
-  await calmDown(page);
   await expect(page.locator('.c-cookie')).toBeVisible();
   await calmDown(page);
 }

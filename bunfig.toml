@@ -1,0 +1,7 @@
+# Run package binaries (vite, tsc, eslint, prettier, playwright) with Bun instead of Node,
+# even if their shebang says `node`.
+[run]
+bun = true
+
+[install]
+exact = false

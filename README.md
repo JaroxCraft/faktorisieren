@@ -3,6 +3,7 @@
 A learning app for factorising quadratic trinomials (x² + bx + c = (x + p)(x + q)), built for Swiss lower-secondary maths (topic 3b). The user interface is in German.
 
 **Live:** https://jaroxcraft.github.io/faktorisieren/
+**Chaos mode:** https://jaroxcraft.github.io/faktorisieren/?chaos=1
 **Single file** (for Teams, e-mail, offline): https://jaroxcraft.github.io/faktorisieren/faktorisieren.html
 
 ## Features
@@ -17,15 +18,19 @@ Progress stays in the browser and is only persisted after the user opts in (sett
 
 ## Development
 
+Requires [Bun](https://bun.sh) (no Node.js or npm needed).
+
 ```bash
-npm ci
-npm run dev          # dev server
-npm run check        # types, lint, formatting, unit tests
-npm run build        # dist/ (Pages) + dist/faktorisieren.html (single file)
-npm run test:e2e     # Playwright against the build (run npm run build first)
+bun install
+bun run dev          # dev server
+bun run check        # types, lint, formatting, unit tests (bun test)
+bun run build        # dist/ (Pages) + dist/faktorisieren.html (single file)
+bun run test:e2e     # Playwright against the build (run bun run build first)
 ```
 
-One-time setup for E2E tests: `npx playwright install chromium`.
+One-time setup for E2E tests: `bunx --bun playwright install chromium`.
+
+`bunfig.toml` sets `run.bun = true`, so tools like Vite, tsc, ESLint, Prettier and Playwright run on Bun even though their scripts declare Node. When calling a tool directly, use `bunx --bun <tool>`; plain `bunx` would still start Node.
 
 ## Structure
 
@@ -40,7 +45,7 @@ src/
   content/    key-fact boxes, patch notes (German, user-facing)
   chaos/      chaos mode (lazy-loaded when switched on)
 tests/
-  unit/       Vitest
+  unit/       bun test
   e2e/        Playwright (desktop, mobile, sandboxed iframe like Teams)
 ```
 

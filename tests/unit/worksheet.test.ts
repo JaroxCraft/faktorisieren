@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 import { pairsOf } from '../../src/core/algebra';
 import { checkProd } from '../../src/core/check';
@@ -29,7 +29,7 @@ describe('worksheet generator', () => {
       for (const item of gItems(opts({ typ, seed, neg: 1, n: 20 }))) {
         expect(item.p + item.q).toBe(item.b);
         expect(item.p * item.q).toBe(item.c);
-        expect(checkProd(item.AT, item).ok, `${item.QT} ${item.AT}`).toBe(true);
+        expect({ task: item.QT, ok: checkProd(item.AT, item).ok }).toEqual({ task: item.QT, ok: true });
       }
     }
   });

@@ -216,7 +216,7 @@ export function init(): void {
     else hideTip();
   });
   document.addEventListener('focusout', hideTip);
-  addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('scroll', hideTip, { passive: true });
   palIn().addEventListener('input', () => {
     palSel = 0;
     palRender();

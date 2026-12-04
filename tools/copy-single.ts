@@ -1,4 +1,3 @@
 // Also put the single-file build into dist/ so it can be downloaded from GitHub Pages.
-import fs from 'node:fs';
-fs.copyFileSync('dist-single/index.html', 'dist/faktorisieren.html');
+await Bun.write('dist/faktorisieren.html', Bun.file('dist-single/index.html'));
 console.log('wrote dist/faktorisieren.html');

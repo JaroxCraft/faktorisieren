@@ -1,6 +1,6 @@
 # Notes for agents
 
-Learning app "Faktorisieren üben" (Vite + TypeScript strict, no runtime dependencies).
+Learning app "Faktorisieren üben" (Vite + TypeScript strict, no runtime dependencies). Tooling runs on **Bun only**: never use npm, npx or node; use `bun install`, `bun run`, `bunx --bun` (plain `bunx` still starts Node), `bun test`.
 
 ## Language
 
@@ -10,7 +10,7 @@ Learning app "Faktorisieren üben" (Vite + TypeScript strict, no runtime depende
 
 ## Rules
 
-- Before calling something done: `npm run check`, `npm run build`, `npm run test:e2e`. Everything must pass.
+- Before calling something done: `bun run check`, `bun run build`, `bun run test:e2e`. Everything must pass.
 - Commit messages follow Conventional Commits in English (`feat: …`, `fix: …`, `chore: …`).
 - DOM-free logic belongs in `src/core/` and gets unit tests in `tests/unit/`.
 - The app must run inside a sandbox (Teams, preview iframes with `sandbox="allow-scripts"`): access `localStorage` only through `src/data/store.ts` (opt-in, try/catch), no downloads, no `alert`/`print` without a fallback, navigate with `go()` instead of relying on `location.hash`. `tests/e2e/sandbox.spec.ts` checks this against the single-file build.

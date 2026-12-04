@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** E2E tests against the built Pages output (vite preview). Run `npm run build` first. */
+/** E2E tests against the built Pages output (vite preview). Run `bun run build` first. */
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
@@ -13,7 +13,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] }, grep: /@mobile/ },
   ],
   webServer: {
-    command: 'npx vite preview --port 4173 --strictPort',
+    command: 'bun run preview -- --port 4173 --strictPort',
     url: 'http://localhost:4173/faktorisieren/',
     reuseExistingServer: !process.env.CI,
   },

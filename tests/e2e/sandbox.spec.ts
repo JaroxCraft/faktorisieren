@@ -14,7 +14,7 @@ const single = path.resolve(import.meta.dirname, '../../dist/faktorisieren.html'
 
 for (const chaos of [false, true]) {
   test(`single-file build runs in a sandbox${chaos ? ' (chaos on)' : ''}`, async ({ page }) => {
-    test.skip(!fs.existsSync(single), 'dist/faktorisieren.html missing: run npm run build first');
+    test.skip(!fs.existsSync(single), 'dist/faktorisieren.html missing: run bun run build first');
     const errors = trackErrors(page);
     await page.route('**/sandbox/outer.html', (r) =>
       r.fulfill({
@@ -29,6 +29,11 @@ for (const chaos of [false, true]) {
     const frame = page.frameLocator('iframe');
     await expect(frame.locator('h1')).toHaveText('Übersicht');
     const f = page.frames().find((x) => x !== page.mainFrame())!;
+    if (chaos) {
+      // Wait for the intro popup and cookie banner before closing them, otherwise they open later and block clicks
+      await expect(frame.locator('#c-dlg')).toHaveAttribute('open', '');
+      await expect(frame.locator('.c-cookie')).toBeVisible();
+    }
     await calmDown(f);
     await frame.locator('a.nv[href="#/einstellungen"]').click();
     await expect(frame.locator('#persistC')).toBeDisabled();

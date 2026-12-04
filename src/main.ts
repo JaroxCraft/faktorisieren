@@ -19,7 +19,7 @@ function start(): void {
   $('#palIc').innerHTML = ic('search');
   $('#sideHint').innerHTML = `<kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd> Suchen · <kbd>?</kbd> Kürzel`;
   applyTheme();
-  addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', () => {
     if (app.navLock || location.hash === app.ROUTE) return;
     app.ROUTE = location.hash || '#/uebersicht';
     route();
@@ -34,7 +34,7 @@ function start(): void {
     },
     true,
   );
-  addEventListener('storage', (e) => {
+  window.addEventListener('storage', (e) => {
     if (app.persist && e.key === KEY) {
       app.store = load();
       renderSide();

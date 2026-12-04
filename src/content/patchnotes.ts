@@ -13,6 +13,7 @@ export const PATCHNOTES: PatchNote[] = [
       'Neu: <b>Einzeldatei zum Herunterladen</b> für Teams, E-Mail und offline.',
       'Unter der Haube: TypeScript, aufgeteilte Module, automatische Tests (Rechenlogik, Arbeitsblätter, Bedienung, Sandbox).',
       'Fix: Arbeitsblätter mit gleicher Blatt-Nummer stören den übrigen Zufall nicht mehr.',
+      'Chaos: Popups warten kurz, wenn du gerade klickst oder tippst. Das TV verdeckt den Chaos-Schalter nicht mehr.',
     ],
   ],
   [

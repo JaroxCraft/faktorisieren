@@ -1,0 +1,34 @@
+{
+  "name": "faktorisieren",
+  "version": "5.0.0",
+  "description": "Faktorisieren üben: Training in 7 Stufen, Arbeitsblatt-Generator, Lernstatistik und ein optionaler Chaos-Modus.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build && vite build --mode single && node tools/copy-single.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

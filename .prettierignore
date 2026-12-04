@@ -1,0 +1,8 @@
+dist
+dist-single
+node_modules
+tools/*.legacy.*
+tools/body.html
+playwright-report
+test-results
+package-lock.json

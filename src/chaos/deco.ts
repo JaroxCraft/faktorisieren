@@ -1,4 +1,4 @@
-/* ── Deko je Ansicht, Besucherzähler, Tab-Titel, Favicon, Konami-Code ── */
+/* ── Per-view decoration, visitor counter, tab title, favicon, Konami code ── */
 import { GIF } from './assets';
 import type { Audio } from './audio';
 import type { Base } from './context';
@@ -27,7 +27,7 @@ export function setupDeco(b: Base, audio: Audio, fx: Fx, say: Say): void {
   const { life } = b;
   const { SFX, fanfare } = audio;
 
-  /* Deko je Ansicht */
+  /* Per-view decoration */
   const blinked = new Set<Element>();
   function deco(): void {
     const h1 = $c('.topbar h1');
@@ -77,7 +77,7 @@ export function setupDeco(b: Base, audio: Audio, fx: Fx, say: Say): void {
     blinked.clear();
   });
 
-  /* Tab-Titel */
+  /* Tab title */
   let realTitle = document.title;
   life.on(document, 'visibilitychange', () => {
     if (L < 3) return;
@@ -93,7 +93,7 @@ export function setupDeco(b: Base, audio: Audio, fx: Fx, say: Say): void {
     if (document.title === TITLE_AWAY || document.title === TITLE_BACK) document.title = realTitle;
   });
 
-  /* Favicon: wechselt Farbe und Zeichen (700 ms, also langsamer als 1× pro Sekunde blinken) */
+  /* Favicon: changes colour and glyph (700 ms, i.e. slower than flashing once per second) */
   const orig = [...document.head.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')];
   const fav = document.createElement('link');
   fav.rel = 'icon';
@@ -119,11 +119,11 @@ export function setupDeco(b: Base, audio: Audio, fx: Fx, say: Say): void {
   }, 700);
   life.onStop(() => {
     fav.remove();
-    // Ursprüngliches Favicon neu einhängen, damit der Browser es wieder anzeigt
+    // Re-attach the original favicon so the browser shows it again
     for (const l of orig) if (l.isConnected) document.head.append(l);
   });
 
-  /* Konami-Code: Ultra-Disco */
+  /* Konami code: ultra disco */
   const KON = [
     'ArrowUp',
     'ArrowUp',

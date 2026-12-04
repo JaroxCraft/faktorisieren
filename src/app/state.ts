@@ -1,21 +1,21 @@
 import type { CurrentTask, Session, Store, WorksheetState } from '../types';
 
-/** Gemeinsamer, veränderlicher Zustand der App (wird von mehreren Modulen gelesen und geschrieben). */
+/** Shared mutable app state (read and written by several modules). */
 export const app = {
-  /** Fortschritt und Einstellungen */
+  /** Progress and settings */
   store: undefined as unknown as Store,
-  /** Fortschritt in localStorage speichern? (opt-in) */
+  /** Persist progress in localStorage? (opt-in) */
   persist: false,
-  /** laufende Übungsrunde */
+  /** Current practice round */
   sess: null as Session | null,
-  /** aktuelle Aufgabe */
+  /** Current task */
   S: null as CurrentTask | null,
-  /** Fehlerart der letzten Prüfung */
+  /** Error type of the last check */
   EC: null as string | null,
-  /** aktuelle Route, z. B. '#/training/stufe/2' (funktioniert auch ohne URL-Hash, z. B. in Teams) */
+  /** Current route, e.g. '#/training/stufe/2' (also works without a URL hash, e.g. in Teams) */
   ROUTE: '#/uebersicht',
   curView: '',
   navLock: false,
-  /** Zustand des Arbeitsblatt-Generators */
+  /** Worksheet generator state */
   G: null as WorksheetState | null,
 };

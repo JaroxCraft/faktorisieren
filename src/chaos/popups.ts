@@ -1,5 +1,5 @@
-/* ── Popups, Witz-Toasts, Patchnotes, Keks-Banner ──
-   Popups warten, solange getippt wird oder ein App-Dialog offen ist. Esc schliesst (natives <dialog>). */
+/* ── Popups, joke toasts, patch notes, cookie banner ──
+   Popups wait while the user is typing or an app dialog is open. Esc closes them (native <dialog>). */
 import { KNOWN_ISSUES, PATCHNOTES, VERSION } from '../content/patchnotes';
 import { GIF } from './assets';
 import type { Audio } from './audio';
@@ -36,7 +36,7 @@ export function createPopups(b: Base, audio: Audio, fx: Fx, say: Say) {
   const { SFX, tone, ding, fanfare } = audio;
   const { burst, fireworks, rain } = fx;
 
-  /* Witz-Toasts (im Toast-Stapel der App) */
+  /* Joke toasts (in the app's toast stack) */
   function ctoast(t: string): void {
     if (L < 5) return;
     const box = $c('#toasts');
@@ -53,7 +53,7 @@ export function createPopups(b: Base, audio: Audio, fx: Fx, say: Say) {
     if (!busy() && !document.hidden && Math.random() < L / 12) ctoast(pk(PUNS));
   }, 38000);
 
-  /* Popup-Warteschlange */
+  /* Popup queue */
   const dlg = need<HTMLDialogElement>('#c-dlg');
   const queue: { html: string; onBind?: Bind }[] = [];
   let lastPop = 0;
@@ -61,8 +61,8 @@ export function createPopups(b: Base, audio: Audio, fx: Fx, say: Say) {
     queue.push({ html, onBind });
     drain();
   }
-  /* Popups warten auch, solange gerade geklickt oder getippt wird (letzte Eingabe vor < 1.5 s),
-     damit sie nicht mitten in eine Bedienung springen. */
+  /* Popups also wait while the user is clicking or typing (last input < 1.5 s ago),
+     so they don't jump into the middle of an interaction. */
   let lastInput = 0;
   const markInput = () => (lastInput = Date.now());
   life.on(window, 'pointerdown', markInput, { capture: true, passive: true });
@@ -111,14 +111,14 @@ export function createPopups(b: Base, audio: Audio, fx: Fx, say: Say) {
     } catch {}
   });
 
-  /** Ersetzt den Karteninhalt und verdrahtet den Schliessen-Knopf neu. */
+  /** Replaces the card content and rewires the close button. */
   function swap(d: HTMLDialogElement, html: string): void {
     need('.c-card', d).innerHTML = html;
     need('[data-close]', d).onclick = () => d.close();
     need('.b1', d).focus();
   }
 
-  /* Patchnotes (Daten aus src/content/patchnotes.ts) */
+  /* Patch notes (data from src/content/patchnotes.ts) */
   function notesPopup(): void {
     const sec = PATCHNOTES.map(
       ([v, t, items], i) =>
@@ -213,7 +213,7 @@ export function createPopups(b: Base, audio: Audio, fx: Fx, say: Say) {
     );
   }
 
-  /* Planung */
+  /* Scheduling */
   life.timeout(() => {
     if (L >= 7) visitorPopup();
   }, 7000);
@@ -240,7 +240,7 @@ export function createPopups(b: Base, audio: Audio, fx: Fx, say: Say) {
     exitPopup();
   });
 
-  /* ── Keks-Banner ── */
+  /* ── Cookie banner ── */
   if (L >= 3 && !MEMO.cookie) {
     life.timeout(() => {
       const c = mk('div', 'c-cookie');

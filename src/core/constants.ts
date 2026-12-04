@@ -1,6 +1,6 @@
-/** Aufgaben pro Stufe */
+/** Tasks per level */
 export const N = 5;
-/** Farben der vier Teilflächen im Rechteck (wie im Hefteintrag) */
+/** Colours of the four sub-areas of the rectangle (as in the students' notebook) */
 export const COL = { g: 'var(--green)', l: 'var(--lila)', p: 'var(--pink)', o: 'var(--orange)' } as const;
 export type RectPart = keyof typeof COL;
 export const VARS = ['a', 'b', 'y', 'm', 'n'];

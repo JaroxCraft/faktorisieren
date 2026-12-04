@@ -1,4 +1,4 @@
-// Legt die Einzeldatei-Version zusätzlich in dist/ ab, damit sie auf GitHub Pages herunterladbar ist.
+// Also put the single-file build into dist/ so it can be downloaded from GitHub Pages.
 import fs from 'node:fs';
 fs.copyFileSync('dist-single/index.html', 'dist/faktorisieren.html');
-console.log('dist/faktorisieren.html geschrieben');
+console.log('wrote dist/faktorisieren.html');

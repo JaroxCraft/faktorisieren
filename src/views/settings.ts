@@ -61,7 +61,7 @@ export function applyTheme(): void {
   const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   $<HTMLMetaElement>('#themeColor').content = dark ? '#0e131a' : '#ffffff';
 }
-/** Beispieldaten über 14 Tage (deterministisch), damit die Übersicht etwas zeigt. */
+/** Sample data over 14 days (deterministic) so the overview has something to show. */
 export function sampleData(): void {
   const now = Date.now();
   withSeed(42, () => {

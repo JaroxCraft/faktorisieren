@@ -1,7 +1,7 @@
 {
   "name": "faktorisieren",
   "version": "5.0.0",
-  "description": "Faktorisieren üben: Training in 7 Stufen, Arbeitsblatt-Generator, Lernstatistik und ein optionaler Chaos-Modus.",
+  "description": "Practice factorising quadratic trinomials: 7-level training, worksheet generator, learning stats and an optional chaos mode (German UI).",
   "scripts": {
     "dev": "vite",
     "build": "tsc -p . && vite build && vite build --mode single && node tools/copy-single.mjs",

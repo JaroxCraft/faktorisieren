@@ -1,5 +1,5 @@
-/* ── Reaktionen auf die App (nur beobachten, nicht eingreifen) ──
-   Richtig: Konfetti, riesige Wörter, Glockenspiel, Aura. Falsch: Wackeln, Posaune, Emoji-Regen. */
+/* ── Reactions to the app (observe only, never interfere) ──
+   Correct: confetti, huge words, chimes, aura. Wrong: shake, trombone, emoji rain. */
 import { GIF } from './assets';
 import type { Audio } from './audio';
 import type { Base } from './context';
@@ -23,7 +23,7 @@ const SAY_NO = [
   'Fehler sind nur Faktoren auf dem Weg zum Erfolg.',
 ];
 
-/** Aura-Anzeige im TV: «+1’234» bzw. «-50». */
+/** Aura display in the TV: "+1’234" or "-50". */
 export const auraText = (a: number): string => (a >= 0 ? '+' : '') + a.toLocaleString('de-CH');
 
 export function setupReactions(b: Base, audio: Audio, fx: Fx, say: Say, popups: Popups): void {

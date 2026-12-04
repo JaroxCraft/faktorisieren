@@ -7,7 +7,7 @@ export interface RectOptions {
   aria?: string;
 }
 
-/** Rechteck (x + w)(x + h) als SVG, in vier Teilflächen. */
+/** Rectangle (x + w)(x + h) as SVG, split into four sub-areas. */
 export function rect(v: string, w: Side, h: Side, o: RectOptions = {}): string {
   const U = (s: Side) => (s === '?' || s == null ? 3 : Math.max(s, 1.4)),
     VW = 440,
@@ -49,7 +49,7 @@ export function rect(v: string, w: Side, h: Side, o: RectOptions = {}): string {
   return s + '</svg>';
 }
 
-/** Rechteck an Ort und Stelle umbauen, damit es per CSS-Transition weich mitwächst. */
+/** Update the rectangle in place so it grows smoothly via CSS transitions. */
 export function paint(el: HTMLElement, html: string): void {
   const old = el.querySelector('svg'),
     t = document.createElement('div');

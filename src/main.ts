@@ -43,7 +43,7 @@ function start(): void {
   route();
 }
 
-// Reihenfolge wie in der ursprünglichen Ein-Datei-Version
+// Same order as in the original single-file version
 initEnv();
 initStore();
 initRouter();

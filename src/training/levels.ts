@@ -13,7 +13,7 @@ import { CK, ic } from '../ui/icons';
 import { fullLab, paint, rect } from '../ui/rect';
 
 export const NAMES = ['Mia', 'Luca', 'Elif', 'Noah', 'Sara', 'Jonas', 'Lea', 'Arian'];
-/** Typisiert eine Stufe; `this` in den Methoden kennt auch die Hilfsmethoden der Stufe. */
+/** Types a level; `this` inside its methods also knows the level's helper methods. */
 function defineLevel<X = object>(l: Level & X & ThisType<Level & X>): Level & X {
   return l;
 }

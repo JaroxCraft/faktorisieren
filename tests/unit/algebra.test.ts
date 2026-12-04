@@ -2,20 +2,20 @@ import { describe, expect, it } from 'vitest';
 
 import { lin, num, pairsOf, prod, snum, tri } from '../../src/core/algebra';
 
-describe('Schreibweise', () => {
-  it('Trinom mit Vorzeichen und Einsen', () => {
+describe('notation', () => {
+  it('trinomial with signs and ones', () => {
     expect(tri('x', 7, 12)).toBe('x² + 7x + 12');
     expect(tri('x', -7, 12)).toBe('x² − 7x + 12');
     expect(tri('a', 1, -6)).toBe('a² + a − 6');
     expect(tri('x', 0, -9)).toBe('x² − 9');
     expect(lin('x', -1)).toBe(' − x');
   });
-  it('Produkt und Quadrat', () => {
+  it('product and square', () => {
     expect(prod('x', 3, 4)).toBe('(x + 3)(x + 4)');
     expect(prod('x', -3, 3)).toBe('(x − 3)(x + 3)');
     expect(prod('y', 5, 5)).toBe('(y + 5)²');
   });
-  it('Zahlen aus Eingaben', () => {
+  it('numbers from inputs', () => {
     expect(num(' 12 ')).toBe(12);
     expect(num('-3')).toBeNull();
     expect(num('')).toBeNull();
@@ -26,7 +26,7 @@ describe('Schreibweise', () => {
 });
 
 describe('pairsOf', () => {
-  it('findet alle Zerlegungen genau einmal', () => {
+  it('finds every factor pair exactly once', () => {
     expect(pairsOf(12)).toEqual([
       [1, 12],
       [2, 6],
@@ -41,7 +41,7 @@ describe('pairsOf', () => {
     ]);
     expect(pairsOf(13)).toEqual([[1, 13]]);
   });
-  it('jede Zerlegung ergibt die Zahl', () => {
+  it('every pair multiplies to the number', () => {
     for (let c = 1; c <= 200; c++) for (const [a, b] of pairsOf(c)) expect(a * b).toBe(c);
   });
 });

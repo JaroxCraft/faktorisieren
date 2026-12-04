@@ -1,5 +1,5 @@
-/* ── Rechti, das Maskottchen ──
-   Frei verschiebbar (Maus, Finger, Pfeiltasten) und skalierbar (Ecke, Mausrad, zwei Finger, +/−). Erzählt Witze. */
+/* ── Rechti, the mascot ──
+   Freely movable (mouse, finger, arrow keys) and resizable (corner handle, mouse wheel, pinch, +/−). Tells jokes. */
 import type { Audio } from './audio';
 import type { Base } from './context';
 import { pget, pset } from './storage';
@@ -33,7 +33,7 @@ export function createRechti(b: Base, audio: Audio): { say: Say } {
   const rechti = need<HTMLButtonElement>('#c-rechti');
 
   let bubT = 0;
-  /** Sprechblase neben Rechti (HTML erlaubt, nur eigene Texte). */
+  /** Speech bubble next to Rechti (HTML allowed, own texts only). */
   function say(t: string, ms = 5200): void {
     if (L < 5) return;
     life.remove($c('.c-bubble'));

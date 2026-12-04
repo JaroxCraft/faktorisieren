@@ -1,4 +1,4 @@
-name: Prüfen und veröffentlichen
+name: Check and deploy
 
 on:
   push:

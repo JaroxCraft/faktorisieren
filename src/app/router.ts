@@ -25,7 +25,7 @@ export function renderSide() {
       `<a class="nv" href="#/${v.id}"${v.id === app.curView ? ' aria-current="page"' : ''}>${ic(v.i)}<span>${v.l}</span>${v.id === 'training' && st.due.length ? `<span class="bd" ${tipA(`${st.due.length} Aufgaben zum Wiederholen fällig`)}>${st.due.length}</span>` : ''}</a>`,
   ).join('');
 }
-/** Zu einer Route wechseln, z. B. go('#/training/stufe/2'). Funktioniert auch, wenn die Adresszeile gesperrt ist. */
+/** Navigate to a route, e.g. go('#/training/stufe/2'). Also works when the address bar is locked. */
 export function go(h: string): void {
   app.ROUTE = h;
   app.navLock = true;

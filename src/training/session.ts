@@ -29,7 +29,7 @@ export function newSess(mode: SessionMode, lv: number): void {
     };
   }
 }
-/** Smart-Mix: 5 Aufgaben, gewichtet nach unsicheren Stufen. */
+/** Smart mix: 5 tasks, weighted towards uncertain levels. */
 export function buildMix(): SessionItem[] {
   const st = stats(),
     items: SessionItem[] = [];
@@ -63,7 +63,7 @@ export function startTask(focus?: boolean): void {
   dots();
   if (focus && matchMedia('(pointer:fine)').matches) $('#stage input:not([readonly])')?.focus({ preventScroll: true });
 }
-/** Rückmeldung unter der Aufgabe anzeigen. */
+/** Show feedback below the task. */
 export function fb(html: string, cls: 'ok' | 'no' | 'hint'): void {
   const f = $('#fb');
   if (!f) return;
@@ -74,7 +74,7 @@ export function fb(html: string, cls: 'ok' | 'no' | 'hint'): void {
     f.classList.add('in');
   }
 }
-/** Knöpfe (Prüfen, Lösung, Weiter) neu zeichnen. */
+/** Redraw the buttons (check, solution, next). */
 export function acts(): void {
   const el = $('#acts');
   if (!el || !app.S) return;
@@ -89,7 +89,7 @@ export function acts(): void {
   }
   el.innerHTML = h;
 }
-/** Fortschrittspunkte neu zeichnen; pop = aktuellen Punkt animieren. */
+/** Redraw the progress dots; pop = animate the current dot. */
 export function dots(pop?: boolean): void {
   const el = $('#dots');
   if (!el) return;
@@ -110,7 +110,7 @@ export function dots(pop?: boolean): void {
   );
   if (app.sess!.mode === 'stufe') renderLvNav();
 }
-/** Ergebnis einer Prüfung melden. soft = Hinweis, zählt nicht als Fehlversuch. */
+/** Report the result of a check. soft = hint, does not count as a failed attempt. */
 export function report(ok: boolean, msg: string, soft?: boolean): void {
   if (ok) {
     finishTask(app.S!.tries === 0 ? 'a' : 'b');
@@ -159,7 +159,7 @@ export function logTask(x: Pick<LogEntry, 'lv' | 'i' | 'r' | 'term' | 'ms'> & { 
   checkGoal();
   renderSide();
 }
-/** Leitner-Wiederholung: falsche Aufgaben kommen nach 10 Min, 1, 3 und 7 Tagen wieder. */
+/** Leitner review: missed tasks come back after 10 min, 1, 3 and 7 days. */
 export function revUpdate(it: SessionItem, r: Result): void {
   const now = Date.now();
   if (it.rid) {

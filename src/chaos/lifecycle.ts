@@ -1,10 +1,10 @@
 /**
- * Lebenszyklus eines Chaos-Laufs: merkt sich alle Timer, Animations-Frames, Beobachter,
- * Event-Listener (über ein AbortSignal) und eingefügten Knoten, damit stop() alles rückgängig machen kann.
+ * Lifecycle of one chaos run: tracks all timers, animation frames, observers,
+ * event listeners (via an AbortSignal) and inserted nodes so that stop() can undo everything.
  */
 export class Life {
   private readonly ctrl = new AbortController();
-  /** Für addEventListener(…, { signal }): wird bei stop() abgebrochen. */
+  /** For addEventListener(…, { signal }): aborted on stop(). */
   readonly signal: AbortSignal = this.ctrl.signal;
   private alive = true;
   private readonly timeouts = new Set<number>();
@@ -18,7 +18,7 @@ export class Life {
     return this.alive;
   }
 
-  /** setTimeout, das bei stop() verfällt. */
+  /** setTimeout that is cancelled on stop(). */
   timeout(fn: () => void, ms = 0): number {
     if (!this.alive) return 0;
     const id = window.setTimeout(() => {
@@ -33,7 +33,7 @@ export class Life {
     this.timeouts.delete(id);
   }
 
-  /** setInterval, das bei stop() verfällt. */
+  /** setInterval that is cancelled on stop(). */
   interval(fn: () => void, ms: number): number {
     if (!this.alive) return 0;
     const id = window.setInterval(() => {
@@ -47,7 +47,7 @@ export class Life {
     this.intervals.delete(id);
   }
 
-  /** requestAnimationFrame, das bei stop() abgebrochen wird. */
+  /** requestAnimationFrame that is cancelled on stop(). */
   frame(fn: (ts: number) => void): number {
     if (!this.alive) return 0;
     const id = requestAnimationFrame((ts) => {
@@ -58,7 +58,7 @@ export class Life {
     return id;
   }
 
-  /** Event-Listener mit automatischem Abmelden bei stop(). */
+  /** Event listener that is removed automatically on stop(). */
   on<E extends Event = Event>(
     target: EventTarget,
     type: string,
@@ -69,7 +69,7 @@ export class Life {
     target.addEventListener(type, fn as EventListener, { ...opts, signal: this.signal });
   }
 
-  /** MutationObserver anmelden; wird bei stop() getrennt. */
+  /** Register a MutationObserver; disconnected on stop(). */
   observe(cb: MutationCallback, target: Node | null, opts: MutationObserverInit): void {
     if (!this.alive || !target) return;
     const mo = new MutationObserver((ms, o) => {
@@ -79,25 +79,25 @@ export class Life {
     this.observers.push(mo);
   }
 
-  /** Knoten merken, damit er bei stop() entfernt wird. */
+  /** Track a node so it is removed on stop(). */
   add<T extends Element>(el: T): T {
     this.nodes.add(el);
     return el;
   }
-  /** Knoten jetzt entfernen (und vergessen). */
+  /** Remove a node now (and forget it). */
   remove(el: Element | null | undefined): void {
     if (!el) return;
     el.remove();
     this.nodes.delete(el);
   }
-  /** Knoten anhängen und nach ms wieder entfernen (spätestens bei stop()). */
+  /** Append a node and remove it after ms (at the latest on stop()). */
   temp<T extends Element>(el: T, ms: number, parent: ParentNode = document.body): T {
     parent.append(this.add(el));
     this.timeout(() => this.remove(el), ms);
     return el;
   }
 
-  /** Eigene Aufräumarbeit für stop() (läuft in umgekehrter Reihenfolge). */
+  /** Custom cleanup for stop() (runs in reverse order). */
   onStop(fn: () => void): void {
     this.cleanups.push(fn);
   }

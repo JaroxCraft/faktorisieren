@@ -1,6 +1,6 @@
 import { app } from '../app/state';
 
-/** Merkt sich die Fehlerart der aktuellen Prüfung (für das Fehlerbild in der Übersicht). */
+/** Remembers the error type of the current check (for the error chart on the overview). */
 export const E = (c: ErrorCode): void => {
   app.EC = c;
 };

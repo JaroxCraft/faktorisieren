@@ -1,4 +1,4 @@
-/** Änderungsprotokoll (neueste zuerst). Wird im Chaos-Modus als Popup und in den Einstellungen als «Neuigkeiten» gezeigt. HTML erlaubt. */
+/** Changelog (newest first). Shown as a popup in chaos mode and as "Neuigkeiten" in the settings. User-facing, therefore German. HTML allowed. */
 export type PatchNote = [version: string, title: string, items: string[]];
 
 export const VERSION = '5.0.0';
@@ -106,7 +106,7 @@ export const PATCHNOTES: PatchNote[] = [
   ],
 ];
 
-/** Was (noch) nicht geprüft ist. */
+/** What has not been verified (yet). */
 export const KNOWN_ISSUES: string[] = [
   'In echtem Teams nicht getestet, nur in einer nachgestellten Sandbox.',
   'Zwei-Finger-Zoom von Rechti nur simuliert, nicht auf einem echten Gerät ausprobiert.',

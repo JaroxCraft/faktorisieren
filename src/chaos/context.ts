@@ -1,15 +1,15 @@
 import type { Life } from './lifecycle';
 
-/** Gemeinsamer Zustand eines Chaos-Laufs. Jeder startChaos() bekommt einen frischen. */
+/** Shared state of one chaos run. Every startChaos() gets a fresh one. */
 export interface Base {
   life: Life;
   H: HTMLElement;
-  /** prefers-reduced-motion beim Start */
+  /** prefers-reduced-motion at start */
   RM: boolean;
   state: {
-    /** Ton an? */
+    /** Sound on? */
     snd: boolean;
-    /** Aura-Punkte */
+    /** Aura points */
     aura: number;
   };
 }

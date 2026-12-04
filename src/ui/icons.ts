@@ -1,4 +1,4 @@
-/* Icons: eine Strichstärke, ein Raster (24 px) */
+/* Icons: one stroke width, one grid (24 px) */
 export const ICON = {
   home: '<rect x="3" y="3" width="7.5" height="9" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.6"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.6"/><rect x="3" y="15" width="7.5" height="6" rx="1.6"/>',
   target:
@@ -42,6 +42,6 @@ export const ic = (n: IconName, cls = ''): string =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 export const CK =
   '<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="stimmt"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
-/** kleines Dreieck für Veränderungen (▲/▼) */
+/** small triangle for changes (▲/▼) */
 export const tri3 = (d: number): string =>
   `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d > 0 ? 'M6 2l4.5 7h-9z' : 'M6 10 1.5 3h9z'}" fill="currentColor"/></svg>`;

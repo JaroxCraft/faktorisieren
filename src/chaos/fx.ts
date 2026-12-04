@@ -1,4 +1,4 @@
-/* ── Konfetti, grosse Wörter, POW, Regen, Fluggifs, Mausspur ── */
+/* ── Confetti, big words, POW, rain, flying GIFs, mouse trail ── */
 import { GIF } from './assets';
 import type { Audio } from './audio';
 import type { Base } from './context';
@@ -36,7 +36,7 @@ export function createFx(b: Base, audio: Audio) {
   fit();
   life.on(window, 'resize', fit);
 
-  /* Konfetti */
+  /* Confetti */
   const P: Particle[] = [];
   let raf = 0;
   function burst(x: number, y: number, n = 90, up = 1): void {
@@ -100,7 +100,7 @@ export function createFx(b: Base, audio: Audio) {
       );
   }
 
-  /* Grosse Wörter, Regen, Fluggifs */
+  /* Big words, rain, flying GIFs */
   function big(w: string, bad?: boolean): void {
     if (L < 1) return;
     const e = mk('div', 'c-big' + (bad ? ' bad' : ''));
@@ -130,7 +130,7 @@ export function createFx(b: Base, audio: Audio) {
   }
   life.interval(fly, 16000);
 
-  /* Mausspur */
+  /* Mouse trail */
   let lastT = 0;
   life.on<PointerEvent>(
     window,
@@ -151,7 +151,7 @@ export function createFx(b: Base, audio: Audio) {
     },
     { passive: true },
   );
-  /* POW bei jedem Klick */
+  /* POW on every click */
   life.on<PointerEvent>(
     window,
     'pointerdown',

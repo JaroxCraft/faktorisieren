@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { expectNoErrors, solveTerm, trackErrors } from './helpers';
 
-test('alle Ansichten laden ohne Fehler @mobile', async ({ page }) => {
+test('all views load without errors @mobile', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./');
   await expect(page.locator('h1')).toHaveText('Übersicht');
@@ -22,7 +22,7 @@ test('alle Ansichten laden ohne Fehler @mobile', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-test('Training: falsche, dann richtige Antwort', async ({ page }) => {
+test('training: wrong, then right answer', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./#/training/stufe/3');
   await page.fill('#p3', '1');
@@ -38,13 +38,13 @@ test('Training: falsche, dann richtige Antwort', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-test('jede Stufe lässt sich bis zur Lösung durchspielen', async ({ page }) => {
+test('every level can be played through to the solution', async ({ page }) => {
   const errors = trackErrors(page);
   for (let l = 1; l <= 7; l++) {
     await page.goto(`./#/training/stufe/${l}`);
     await page.reload();
     for (let k = 0; k < 2; k++) {
-      // Falsch antworten, bis «Lösung zeigen» erscheint; Entscheidungsknöpfe der Reihe nach probieren
+      // Answer wrongly until "Lösung zeigen" appears; try the decision buttons in turn
       for (let round = 0; round < 8 && !(await page.locator('#stage [data-act=next]').count()); round++) {
         const sol = page.locator('#stage [data-act=sol]');
         if (await sol.count()) {
@@ -69,7 +69,7 @@ test('jede Stufe lässt sich bis zur Lösung durchspielen', async ({ page }) => 
   expectNoErrors(errors);
 });
 
-test('Arbeitsblatt: Blatt-Nummer ist reproduzierbar, Online-Lösen mit Minus', async ({ page }) => {
+test('worksheet: sheet number is reproducible, solving online with negatives', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./#/generator?typ=mix&n=12&seed=4242');
   const first = await page.locator('#sheetScreen .items > li').allTextContents();
@@ -91,7 +91,7 @@ test('Arbeitsblatt: Blatt-Nummer ist reproduzierbar, Online-Lösen mit Minus', a
   expectNoErrors(errors);
 });
 
-test('Befehlssuche, Beispieldaten und Rückgängig', async ({ page }) => {
+test('command palette, sample data and undo', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./');
   await page.click('[data-cmd=sample]');
@@ -111,7 +111,7 @@ test('Befehlssuche, Beispieldaten und Rückgängig', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-test('Speichern ist opt-in', async ({ page }) => {
+test('persistence is opt-in', async ({ page }) => {
   await page.goto('./');
   await page.click('[data-cmd=sample]');
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);

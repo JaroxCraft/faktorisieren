@@ -3,13 +3,13 @@ import { save } from '../data/store';
 import { toast } from '../ui/overlays';
 import { app } from './state';
 
-/** Laufende Chaos-Instanz (Chaos-Code wird erst beim Einschalten geladen). */
+/** Running chaos instance (the chaos code is only loaded when switched on). */
 let handle: { stop(): void } | null = null;
 let loading: Promise<void> | null = null;
 
 export const chaosOn = (): boolean => app.store.set.chaos;
 
-/** Chaos-Modus ein- oder ausschalten. Merkt sich die Wahl im Fortschritt (gespeichert nur bei opt-in). */
+/** Switch chaos mode on or off. The choice is kept in the progress store (persisted only after opt-in). */
 export async function setChaos(on: boolean, { quiet = false } = {}): Promise<void> {
   app.store.set.chaos = on;
   save();
@@ -29,14 +29,14 @@ export async function setChaos(on: boolean, { quiet = false } = {}): Promise<voi
 
 export const toggleChaos = (): Promise<void> => setChaos(!chaosOn());
 
-/** Alle Schalter (Seitenleiste, Einstellungen) auf den aktuellen Stand bringen. */
+/** Bring all toggles (sidebar, settings) up to date. */
 export function syncChaosUi(): void {
   for (const b of $$('[data-cmd=chaos]')) b.setAttribute('aria-pressed', String(chaosOn()));
   const c = $<HTMLInputElement>('#chaosC');
   if (c) c.checked = chaosOn();
 }
 
-/** Startzustand: ?chaos=1 / ?chaos=0 in der Adresse hat Vorrang vor der gespeicherten Wahl. */
+/** Initial state: ?chaos=1 / ?chaos=0 in the URL wins over the stored choice. */
 export function initChaos(): void {
   let q: string | null = null;
   try {

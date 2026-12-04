@@ -1,53 +1,53 @@
 # Faktorisieren üben
 
-Lern-App zum Faktorisieren quadratischer Terme (x² + bx + c = (x + p)(x + q)) für die Oberstufe, Thema 3b.
+A learning app for factorising quadratic trinomials (x² + bx + c = (x + p)(x + q)), built for Swiss lower-secondary maths (topic 3b). The user interface is in German.
 
 **Live:** https://jaroxcraft.github.io/faktorisieren/
-**Einzeldatei** (für Teams, E-Mail, offline): https://jaroxcraft.github.io/faktorisieren/faktorisieren.html
+**Single file** (for Teams, e-mail, offline): https://jaroxcraft.github.io/faktorisieren/faktorisieren.html
 
-## Was drin ist
+## Features
 
-- **Training** in 7 Stufen: Rechteck rückwärts, Zerlegen, Produkt-Summen-Trick, Quadrat erkennen, Fehlerdetektiv, Faktorisieren, Profi. Dazu Smart-Mix (nach deinen Schwächen) und Wiederholen (Leitner: 10 Min, 1, 3, 7 Tage).
-- **Übersicht**: Als Nächstes, Tagesziel, Quote im ersten Versuch, Serie, Ergebnisse pro Stufe, häufigste Fehler, Aktivität.
-- **Arbeitsblatt-Generator**: 7 Aufgabentypen, auch mit Minus. Gleiche Blatt-Nummer + gleiche Einstellungen = gleiches Blatt. A4-Druck mit Lösungsseite, Online lösen, Link teilen.
-- **Wissen**: Rechteck-Labor, Zerlegungs-Rechner, Quadratzahlen, Merkkästen.
-- **Chaos-Modus** (optional): Regenbogen, Maskottchen Rechti, Popups, Geräusche, Brainrot-TV. Ein/aus in der Seitenleiste, in den Einstellungen, über die Befehlssuche (<kbd>Ctrl</kbd> <kbd>K</kbd>) oder mit `?chaos=1` in der Adresse.
+- **Training** in 7 levels: rectangle in reverse, factor pairs, product-sum trick, spotting squares, error detective, factorising, pro level. Plus a smart mix weighted towards weak levels and Leitner-style review (10 min, 1, 3, 7 days).
+- **Overview**: next step, daily goal, first-try rate, streak, results per level, most common mistakes, activity.
+- **Worksheet generator**: 7 task types, optionally with negatives. Same sheet number + same settings = same sheet. A4 printing with a solutions page, solving online, shareable links.
+- **Knowledge**: interactive rectangle lab, factor-pair calculator, square numbers, key-fact boxes.
+- **Chaos mode** (optional): rainbows, the mascot Rechti, popups, synthesized sounds, "Brainrot TV". Toggle it in the sidebar, in the settings, via the command palette (<kbd>Ctrl</kbd> <kbd>K</kbd>) or with `?chaos=1` in the URL.
 
-Fortschritt bleibt im Browser und wird nur gespeichert, wenn man es in den Einstellungen einschaltet. Mit dem Fortschritt-Code lässt er sich auf ein anderes Gerät mitnehmen. Es gibt keinen Server und kein Tracking.
+Progress stays in the browser and is only persisted after the user opts in (settings). A progress code moves it to another device. No server, no tracking.
 
-## Entwickeln
+## Development
 
 ```bash
 npm ci
-npm run dev          # Entwicklungsserver
-npm run check        # Typen, Lint, Format, Unit-Tests
-npm run build        # dist/ (Pages) + dist/faktorisieren.html (Einzeldatei)
-npm run test:e2e     # Playwright gegen den Build (vorher npm run build)
+npm run dev          # dev server
+npm run check        # types, lint, formatting, unit tests
+npm run build        # dist/ (Pages) + dist/faktorisieren.html (single file)
+npm run test:e2e     # Playwright against the build (run npm run build first)
 ```
 
-Einmalig für die E2E-Tests: `npx playwright install chromium`.
+One-time setup for E2E tests: `npx playwright install chromium`.
 
-## Aufbau
+## Structure
 
 ```
 src/
-  core/       Rechenlogik ohne DOM: Termschreibweise, Prüfen, Zufall, Arbeitsblatt-Generator (Unit-Tests)
-  training/   Stufen, Übungsrunden, Fehlerarten
-  data/       Speicher (opt-in, sandbox-sicher), Statistik
-  views/      Übersicht, Training, Arbeitsblatt, Wissen, Einstellungen
-  ui/         Rechteck-SVG, Icons, Tooltip/Toast/Befehlssuche
-  app/        Router, Aktionen, gemeinsamer Zustand, Chaos-Schalter
-  content/    Merkkästen, Patchnotes
-  chaos/      Chaos-Modus (wird erst beim Einschalten geladen)
+  core/       DOM-free logic: term notation, checking, randomness, worksheet generator (unit-tested)
+  training/   levels, practice rounds, error types
+  data/       storage (opt-in, sandbox-safe), statistics
+  views/      overview, training, worksheet, knowledge, settings
+  ui/         rectangle SVG, icons, tooltip/toast/command palette
+  app/        router, actions, shared state, chaos toggle
+  content/    key-fact boxes, patch notes (German, user-facing)
+  chaos/      chaos mode (lazy-loaded when switched on)
 tests/
   unit/       Vitest
-  e2e/        Playwright (Desktop, Handy, Sandbox-iframe wie in Teams)
+  e2e/        Playwright (desktop, mobile, sandboxed iframe like Teams)
 ```
 
-## Veröffentlichen
+## Deployment
 
-Jeder Push auf `main` läuft durch `.github/workflows/deploy.yml`: Prüfen, Bauen, E2E-Tests, dann Deploy auf GitHub Pages. Pull Requests werden nur geprüft.
+Every push to `main` runs `.github/workflows/deploy.yml`: checks, build, E2E tests, then deploy to GitHub Pages. Pull requests are checked only.
 
-## Neuigkeiten
+## Changelog
 
-Das Änderungsprotokoll steht in `src/content/patchnotes.ts` und ist in der App unter Einstellungen → Neuigkeiten sichtbar.
+The changelog lives in `src/content/patchnotes.ts` (German, shown in the app under Einstellungen → Neuigkeiten).

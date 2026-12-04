@@ -2,9 +2,9 @@ import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
 /**
- * Zwei Builds:
- *  - `vite build`                 → dist/ für GitHub Pages (Base /faktorisieren/)
- *  - `vite build --mode single`   → dist-single/index.html: alles in EINER Datei (für Teams, E-Mail, offline)
+ * Two builds:
+ *  - `vite build`                 → dist/ for GitHub Pages (base /faktorisieren/)
+ *  - `vite build --mode single`   → dist-single/index.html: everything in ONE file (for Teams, e-mail, offline)
  */
 export default defineConfig(({ mode }) => {
   const single = mode === 'single';
@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: single ? 'dist-single' : 'dist',
       target: 'es2022',
-      // Chaos-Modus: im Pages-Build separat nachgeladen, in der Einzeldatei eingebettet
+      // Chaos mode: lazy-loaded chunk in the Pages build, inlined in the single-file build
       assetsInlineLimit: single ? Number.MAX_SAFE_INTEGER : 4096,
     },
   };

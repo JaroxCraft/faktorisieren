@@ -1,6 +1,6 @@
-/* ══════════════ CHAOS-MODUS ══════════════
-   Absichtlich übertriebene Spass-Ebene. Redet mit der App nur über das DOM.
-   startChaos() schaltet alles ein, stop() räumt alles wieder ab (Klassen, Knoten, Listener, Timer, Ton). */
+/* ══════════════ CHAOS MODE ══════════════
+   Deliberately over-the-top fun layer. Talks to the app only through the DOM.
+   startChaos() turns everything on, stop() removes everything again (classes, nodes, listeners, timers, sound). */
 import './chaos.css';
 
 import { GIF } from './assets';
@@ -24,7 +24,7 @@ export interface ChaosHandle {
 }
 let current: ChaosHandle | null = null;
 
-/** Chaos einschalten. Läuft schon eines, wird dessen Griff zurückgegeben (kein doppeltes Einfügen). */
+/** Turn chaos on. If it is already running, its handle is returned (nothing is inserted twice). */
 export function startChaos(): ChaosHandle {
   if (current) return current;
   const life = new Life();
@@ -46,7 +46,7 @@ export function startChaos(): ChaosHandle {
   try {
     run(b);
   } catch (e) {
-    // Halb gestartetes Chaos nicht stehen lassen
+    // Don't leave a half-started chaos behind
     handle.stop();
     throw e;
   }
@@ -56,7 +56,7 @@ export function startChaos(): ChaosHandle {
 function run(b: Base): void {
   const { life, H } = b;
 
-  /* Schriften (Bungee, Comic Neue) nachladen */
+  /* Load fonts (Bungee, Comic Neue) */
   try {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
@@ -64,14 +64,14 @@ function run(b: Base): void {
     document.head.append(life.add(l));
   } catch {}
 
-  /* GIFs als CSS-Variablen */
+  /* GIFs as CSS variables */
   for (const [k, v] of Object.entries(GIF)) H.style.setProperty('--g-' + k, `url("${v}")`);
   life.onStop(() => {
     for (const k of Object.keys(GIF)) H.style.removeProperty('--g-' + k);
     H.classList.remove(...LEVEL_CLASSES);
   });
 
-  /* ── Grundgerüst ── */
+  /* ── Scaffolding ── */
   insert(
     life,
     document.body,
@@ -84,7 +84,7 @@ function run(b: Base): void {
 <dialog id="c-dlg" aria-label="Popup"></dialog>`,
   );
 
-  /* ── Stufe (fest 11) ── */
+  /* ── Level (fixed at 11) ── */
   const sndBtn = need('#c-snd');
   function applyLevel(): void {
     H.classList.toggle('chaos', L > 0);
@@ -97,7 +97,7 @@ function run(b: Base): void {
   life.onStop(() => audio.close());
   const { SFX } = audio;
 
-  /* Geräusche zur App-Bedienung */
+  /* Sounds for app interactions */
   life.on<PointerEvent>(document, 'pointerover', (e) => {
     const t = tEl(e)?.closest('.btn,.nv,.lv,.lvrow,.pick,.seg>*');
     if (e.pointerType === 'mouse' && t && !(e.relatedTarget instanceof Node && t.contains(e.relatedTarget))) SFX.tick();
@@ -130,7 +130,7 @@ function run(b: Base): void {
   setupDeco(b, audio, fx, say);
   setupTV(b, audio);
 
-  /* ── Ton- und Musik-Knöpfe ── */
+  /* ── Sound and music buttons ── */
   const ctl = need('.c-ctl');
   insert(life, ctl, 'beforeend', '<button id="c-mus" aria-label="Musik an/aus">🎵</button>');
   const musBtn = need('#c-mus');
@@ -171,7 +171,7 @@ function run(b: Base): void {
     else if (L >= 9) audio.startMus();
   });
 
-  /* Sicherheitsnetz: alles, was die Chaos-Ebene erkennbar angelegt hat, beim Stopp entfernen */
+  /* Safety net: on stop, remove everything the chaos layer recognisably created */
   life.onStop(() => {
     for (const e of document.querySelectorAll('.c-bubble,.c-big,.c-rain,.c-fly,.c-trail,.c-pow,.c-cookie,.chaos-gif'))
       e.remove();

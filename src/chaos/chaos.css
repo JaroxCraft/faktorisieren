@@ -1,10 +1,10 @@
-/* ══════════════ CHAOS-MODUS ══════════════
-   Absichtlich zu viel. Sicherheitsregeln trotzdem eingehalten:
-   - nichts blinkt schneller als 1× pro Sekunde, keine Vollbild-Blitze
-   - prefers-reduced-motion: weniger Bewegung (keine Partikel, Spuren, Regen)
-   - ganz abschaltbar über den Chaos-Schalter der App
-   - Esc schliesst jedes Popup, Popups warten, solange du tippst
-   - Druck bleibt sauber (@media screen) */
+/* ══════════════ CHAOS MODE ══════════════
+   Deliberately too much. Safety rules still apply:
+   - nothing flashes faster than once per second, no full-screen flashes
+   - prefers-reduced-motion: less motion (no particles, trails, rain)
+   - can be switched off entirely via the app's chaos toggle
+   - Esc closes every popup; popups wait while the user is typing
+   - printing stays clean (@media screen) */
 @media screen {
   html.chaos body {
     background: linear-gradient(
@@ -389,7 +389,7 @@
     image-rendering: auto;
     vertical-align: middle;
   }
-  /* Laufband */
+  /* Ticker */
   .c-ticker {
     display: none;
   }
@@ -531,7 +531,7 @@
   html.chaos #toasts {
     right: 120px;
   }
-  /* Chaos-Regler */
+  /* Sound/music controls */
   .c-ctl {
     position: fixed;
     left: 14px;
@@ -573,7 +573,7 @@
     box-shadow: var(--shadow);
     font-family: Lexend, sans-serif;
   }
-  /* Partikel, Wörter, Spuren */
+  /* Particles, words, trails */
   #c-canvas {
     position: fixed;
     inset: 0;
@@ -999,7 +999,7 @@
   }
 }
 
-/* Brainrot-TV */
+/* Brainrot TV */
 .c-tv,
 .c-tvpill {
   display: none;
@@ -1309,8 +1309,8 @@
   }
 }
 
-/* Auf dem Desktop sitzt das TV in der Seitenleiste zwischen Navigation und Fusszeile,
-   damit der Chaos-Schalter (unten in der Seitenleiste) erreichbar bleibt. */
+/* On desktop the TV sits in the sidebar between navigation and footer,
+   so the chaos toggle (bottom of the sidebar) stays reachable. */
 @media screen and (min-width: 901px) {
   html.chaos .c-tv:not([hidden]) {
     top: 360px;

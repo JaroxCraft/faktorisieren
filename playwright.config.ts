@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** E2E-Tests gegen den gebauten Pages-Build (vite preview). `npm run build` vorher ausführen. */
+/** E2E tests against the built Pages output (vite preview). Run `npm run build` first. */
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,

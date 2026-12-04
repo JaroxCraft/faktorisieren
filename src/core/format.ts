@@ -1,12 +1,12 @@
-/** Variablen (Kleinbuchstaben) kursiv in STIX setzen. */
+/** Set variables (lower-case letters) in STIX italic. */
 export const T = (s: string | number): string => String(s).replace(/([a-z])/g, '<i class="v">$1</i>');
-/** Mathe-Ausdruck, der nicht umbricht. */
+/** Math expression that does not wrap. */
 export const M = (s: string | number): string => `<span class="m">${T(s)}</span>`;
-/** wie T, aber für SVG-Text */
+/** like T, but for SVG text */
 export const SV = (s: string | number): string => String(s).replace(/([a-z])/g, '<tspan class="vi">$1</tspan>');
 export const esc = (s: string | number): string =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/** Tooltip-Attribut (HTML erlaubt) */
+/** Tooltip attribute (HTML allowed) */
 export const tipA = (h: string): string => `data-tip="${esc(h)}"`;
 
 export function fmtDur(ms: number): string {
@@ -22,7 +22,7 @@ export const fWd = new Intl.DateTimeFormat('de-CH', { weekday: 'short' });
 export const fTime = new Intl.DateTimeFormat('de-CH', { hour: '2-digit', minute: '2-digit' });
 export const fRel = new Intl.RelativeTimeFormat('de-CH', { numeric: 'auto' });
 
-/** «in 5 Minuten», «morgen», … oder «jetzt» */
+/** "in 5 Minuten", "morgen", … or "jetzt" (German UI text) */
 export function relT(t: number): string {
   const d = t - Date.now();
   if (d <= 0) return 'jetzt';
@@ -33,7 +33,7 @@ export function relT(t: number): string {
       ? fRel.format(Math.round(h), 'hour')
       : fRel.format(Math.round(h / 24), 'day');
 }
-/** Lokales Datum als YYYY-MM-DD */
+/** Local date as YYYY-MM-DD */
 export function dayKey(t: number | Date): string {
   const d = new Date(t);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

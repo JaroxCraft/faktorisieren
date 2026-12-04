@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { calmDown, expectNoErrors, solveTerm, trackErrors } from './helpers';
 
-/** Zählt AudioContext- und Sprachausgabe-Aufrufe (zum Prüfen, ob stop() wirklich alles verstummen lässt). */
+/** Counts AudioContext and speech calls (to verify that stop() really silences everything). */
 async function countAudio(page: Page) {
   await page.addInitScript(() => {
     const w = window as unknown as { __au: { made: number; closed: number; cancel: number } };
@@ -32,7 +32,7 @@ async function countAudio(page: Page) {
 const audioStats = (page: Page) =>
   page.evaluate(() => (window as unknown as { __au: { made: number; closed: number; cancel: number } }).__au);
 
-/** Alle Spuren der Chaos-Ebene im DOM. */
+/** All traces of the chaos layer in the DOM. */
 const chaosNodes = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll('[class^="c-"],[class*=" c-"],[id^="c-"],.chaos-gif,link[href*="Bungee"]')].map(
@@ -40,7 +40,7 @@ const chaosNodes = (page: Page) =>
     ),
   );
 
-/** Wartet auf das Patchnotes-Popup und schliesst es (plus Keks-Banner). */
+/** Waits for the patch notes popup and closes it (plus the cookie banner). */
 async function dismissIntro(page: Page) {
   await expect(page.locator('#c-dlg')).toHaveAttribute('open', '');
   await calmDown(page);
@@ -49,11 +49,11 @@ async function dismissIntro(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  // Keine echten YouTube-Videos im Test: der Wächter muss auf die eigene Version umschalten
+  // No real YouTube videos in tests: the watchdog must switch to the own version
   await page.route(/youtube/, (r) => r.abort());
 });
 
-test('?chaos=1: Laufband, Rechti, TV und Patchnotes erscheinen', async ({ page }) => {
+test('?chaos=1 shows ticker, Rechti, TV and patch notes', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./?chaos=1');
   await expect(page.locator('html')).toHaveClass(/(^|\s)chaos(\s|$)/);
@@ -64,15 +64,15 @@ test('?chaos=1: Laufband, Rechti, TV und Patchnotes erscheinen', async ({ page }
   await expect(page.locator('#c-dlg h2')).toContainText('PATCHNOTES v5.0.0');
   await expect(page.locator('#c-dlg .c-pn section')).not.toHaveCount(0);
   await expect(page.locator('#c-dlg .c-pn')).toContainText('Bekannt');
-  // Esc schliesst das Popup
+  // Esc closes the popup
   await page.keyboard.press('Escape');
   await expect(page.locator('#c-dlg')).not.toHaveAttribute('open', '');
   await expect(page.locator('.topbar .chaos-gif')).toBeVisible();
   expectNoErrors(errors);
 });
 
-test('Chaos auf dem Handy: TV als Pille @mobile', async ({ page }) => {
-  test.skip(page.viewportSize()!.width >= 900, 'nur schmale Bildschirme');
+test('chaos on mobile: TV collapsed into a pill @mobile', async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 900, 'narrow screens only');
   const errors = trackErrors(page);
   await page.goto('./?chaos=1');
   await expect(page.locator('html')).toHaveClass(/chaos/);
@@ -85,7 +85,7 @@ test('Chaos auf dem Handy: TV als Pille @mobile', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-test('Training mit Chaos: Aura sinkt bei falsch, steigt bei richtig', async ({ page }) => {
+test('training with chaos: aura drops on wrong, rises on right', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./?chaos=1#/training/stufe/3');
   await dismissIntro(page);
@@ -105,7 +105,7 @@ test('Training mit Chaos: Aura sinkt bei falsch, steigt bei richtig', async ({ p
   expectNoErrors(errors);
 });
 
-test('Chaos ein, aus, ein: räumt vollständig auf und startet sauber neu', async ({ page }) => {
+test('chaos on, off, on: cleans up completely and restarts cleanly', async ({ page }) => {
   const errors = trackErrors(page);
   await countAudio(page);
   await page.goto('./?chaos=1#/einstellungen');
@@ -121,12 +121,12 @@ test('Chaos ein, aus, ein: räumt vollständig auf und startet sauber neu', asyn
   const st = await audioStats(page);
   expect(st.closed).toBe(st.made);
   expect(st.cancel).toBeGreaterThan(0);
-  // Intervalle und Timer laufen nicht weiter
+  // Intervals and timers have stopped
   await page.waitForTimeout(3000);
   expect(await chaosNodes(page)).toEqual([]);
   expect(await page.evaluate(() => document.querySelectorAll('link[rel~="icon"]').length)).toBe(1);
 
-  // Wieder einschalten (diesmal über die Seitenleiste)
+  // Switch on again (this time via the sidebar)
   await page.locator('#chaosSide').click();
   await expect(page.locator('html')).toHaveClass(/(^|\s)chaos(\s|$)/);
   await expect(page.locator('#c-rechti')).toBeVisible();
@@ -141,7 +141,7 @@ test('Chaos ein, aus, ein: räumt vollständig auf und startet sauber neu', asyn
   expectNoErrors(errors);
 });
 
-test('Rechti lässt sich mit der Maus ziehen', async ({ page }) => {
+test('Rechti can be dragged with the mouse', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./?chaos=1');
   await dismissIntro(page);
@@ -155,7 +155,7 @@ test('Rechti lässt sich mit der Maus ziehen', async ({ page }) => {
   const b = (await rechti.boundingBox())!;
   expect(a.x - b.x).toBeGreaterThan(200);
   expect(a.y - b.y).toBeGreaterThan(150);
-  // Ziehen verschiebt nur, die Grösse bleibt
+  // Dragging only moves, the size stays
   await expect(rechti).toHaveCSS('--rs', '96px');
   expectNoErrors(errors);
 });

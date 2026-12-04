@@ -1,7 +1,7 @@
-/* ══════════════ BRAINROT-TV ══════════════
-   Kanal 1: Runner (eigene Grafik, Subway-Surfers-Parodie). Kanal 2: Seife schneiden / Hydraulikpresse.
-   Wenn erlaubt: echte Videos per YouTube-Einbettung (offizieller Subway-Surfers-Kanal «No Copyright», Seifen-ASMR).
-   Ein Wächter prüft, ob der Player antwortet (postMessage) bzw. ob Sicherheitsregeln blockieren → sonst eigene Version. */
+/* ══════════════ BRAINROT TV ══════════════
+   Channel 1: runner (own graphics, Subway Surfers parody). Channel 2: soap cutting / hydraulic press.
+   If allowed: real videos via YouTube embed (official Subway Surfers channel "No Copyright", soap ASMR).
+   A watchdog checks whether the player answers (postMessage) or security rules block it; otherwise the own version runs. */
 import type { Audio } from './audio';
 import type { Base } from './context';
 import { COLS } from './fx';
@@ -62,7 +62,7 @@ interface Bit {
   l: number;
 }
 
-/** Externe Videos nur bei http(s) und nicht-opaker Herkunft (nicht in Sandbox-iframes, nicht file://). */
+/** External videos only over http(s) with a non-opaque origin (not in sandboxed iframes, not file://). */
 function externalAllowed(): boolean {
   const opaque = (() => {
     try {
@@ -137,7 +137,7 @@ export function setupTV(b: Base, audio: Audio): void {
     noteT = life.timeout(() => (tvn.textContent = ''), 7000);
   };
 
-  /* YouTube-Wächter */
+  /* YouTube watchdog */
   let ytOK: { s1?: 1; s2?: 1 } = {},
     ytTimer = 0;
   life.on<MessageEvent>(window, 'message', (e) => {
@@ -209,7 +209,7 @@ export function setupTV(b: Base, audio: Audio): void {
     }, 8000);
   }
 
-  /* ── Kanal 1: Runner ── */
+  /* ── Channel 1: runner ── */
   const RC = need<HTMLCanvasElement>('#c-run'),
     rx = ctx2d(RC),
     SC2 = need<HTMLCanvasElement>('#c-soap'),
@@ -420,7 +420,7 @@ export function setupTV(b: Base, audio: Audio): void {
     x.fillText('● ' + run.coin + '  ×' + (1 + Math.floor(run.spd * 4)), 12, 34);
   }
 
-  /* ── Kanal 2: Seife schneiden & Hydraulikpresse ── */
+  /* ── Channel 2: soap cutting & hydraulic press ── */
   const soap = {
     w: 150,
     slices: [] as Slice[],

@@ -6,15 +6,15 @@ import { expect, test } from '@playwright/test';
 import { calmDown, expectNoErrors, trackErrors } from './helpers';
 
 /**
- * Teams, Hermes-Vorschau usw. zeigen HTML in einem iframe mit sandbox="allow-scripts":
- * kein localStorage, keine Downloads, keine Modals, keine Zwischenablage.
- * Getestet wird die Einzeldatei (dist/faktorisieren.html), die man dort hochlädt.
+ * Teams, the Hermes preview etc. show HTML in an iframe with sandbox="allow-scripts":
+ * no localStorage, no downloads, no modals, no clipboard.
+ * Tests the single-file build (dist/faktorisieren.html) that gets uploaded there.
  */
 const single = path.resolve(import.meta.dirname, '../../dist/faktorisieren.html');
 
 for (const chaos of [false, true]) {
-  test(`Einzeldatei läuft in einer Sandbox${chaos ? ' (Chaos an)' : ''}`, async ({ page }) => {
-    test.skip(!fs.existsSync(single), 'dist/faktorisieren.html fehlt: zuerst npm run build');
+  test(`single-file build runs in a sandbox${chaos ? ' (chaos on)' : ''}`, async ({ page }) => {
+    test.skip(!fs.existsSync(single), 'dist/faktorisieren.html missing: run npm run build first');
     const errors = trackErrors(page);
     await page.route('**/sandbox/outer.html', (r) =>
       r.fulfill({

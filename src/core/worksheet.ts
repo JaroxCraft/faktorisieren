@@ -11,7 +11,7 @@ export const GT: Record<WorksheetType, string> = {
   zerl: 'Zerlegen',
   det: 'Fehlerdetektiv',
 };
-/** Arbeitsanweisung über dem Blatt (nur bei einem einzigen Typ) */
+/** Instruction above the sheet (only for a single task type) */
 export const GINS: Record<WorksheetKind, string> = {
   fakt: 'Faktorisiere.',
   ausm: 'Multipliziere aus.',
@@ -20,7 +20,7 @@ export const GINS: Record<WorksheetKind, string> = {
   zerl: 'Finde alle Zerlegungen in zwei Faktoren.',
   det: 'Stimmt die Faktorisierung? Wenn nicht: korrigiere.',
 };
-/** Kurzanweisung pro Aufgabe auf gemischten Blättern */
+/** Short instruction per task on mixed sheets */
 export const GK: Record<WorksheetKind, string> = {
   fakt: 'Faktorisiere',
   ausm: 'Multipliziere aus',
@@ -45,7 +45,7 @@ export const GDEF: WorksheetOptions = {
 const isType = (s: string | null): s is WorksheetType => !!s && s in GT;
 const isSol = (s: string | null): s is WorksheetOptions['sol'] => s === 'anhang' || s === 'direkt' || s === 'keine';
 
-/** Optionen aus URL-Parametern lesen; Ungültiges fällt auf die Standardwerte zurück. */
+/** Read options from URL parameters; invalid values fall back to the defaults. */
 export function readG(q: URLSearchParams): WorksheetOptions {
   const o: WorksheetOptions = { ...GDEF };
   const typ = q.get('typ');
@@ -71,7 +71,7 @@ export const gq = (o: WorksheetOptions): string =>
 
 type Draft = Omit<WorksheetItem, 'n'>;
 
-/** Erzeugt die Aufgaben eines Blatts. Gleiche Optionen ergeben immer dieselben Aufgaben. */
+/** Generates the tasks of a sheet. The same options always produce the same tasks. */
 export function gItems(o: WorksheetOptions): WorksheetItem[] {
   return withSeed(o.seed * 7919 + o.n * 31 + o.max, () => {
     const kinds: WorksheetKind[] =

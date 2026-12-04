@@ -9,7 +9,7 @@ import type { Day } from '../data/stats';
 import { LV } from '../training/levels';
 import { ic, tri3 } from '../ui/icons';
 
-/** Veränderung gegenüber Vorwoche. pp = Prozentpunkte; lowerBetter dreht die Farben (z. B. Zeit). */
+/** Change vs. the previous week. pp = percentage points; lowerBetter flips the colours (e.g. time). */
 export function delta(
   cur: number | null,
   prev: number | null,
@@ -21,7 +21,7 @@ export function delta(
   const good = lowerBetter ? d < 0 : d > 0;
   return `<span class="dl ${good ? 'up' : 'down'}">${tri3(d)}${Math.abs(d)}${unit}</span>`;
 }
-/** Mini-Balken der letzten 14 Tage */
+/** Mini bars for the last 14 days */
 export function spark(days: Day[], key: 'n' | 'med' = 'n'): string {
   const W = 140,
     H = 30,
@@ -34,7 +34,7 @@ export function spark(days: Day[], key: 'n' | 'med' = 'n'): string {
     })
     .join('')}</svg>`;
 }
-/** Aktivitätsdiagramm (gestapelt nach Ergebnis, Tagesziel gestrichelt) */
+/** Activity chart (stacked by result, daily goal dashed) */
 export function actChart(days: Day[], goal: number): string {
   const W = 600,
     H = 170,
@@ -72,13 +72,13 @@ export function viewDash() {
     L = LV[st.rec],
     prog = app.store.lv[st.rec].dots.filter(Boolean).length;
   const hit = t.n >= st.goal;
-  /* 1 · Als Nächstes: die eine Hauptaktion */
+  /* 1 · Next up: the one primary action */
   const next = `<section class="next" aria-labelledby="hNext">
     <div class="next-t"><span class="note">${empty ? 'Start' : 'Als Nächstes'}</span><h2 id="hNext">Stufe ${st.rec + 1} · ${L.title}</h2>
       <div class="next-p"><span class="track" style="width:120px"><i style="width:${(prog / N) * 100}%"></i></span><span class="note tn">${prog} von ${N}</span></div></div>
     <div class="row"><a class="btn" href="#/training/stufe/${st.rec + 1}">${ic('play')}${prog ? 'Weiter üben' : 'Starten'}</a>
       ${st.due.length ? `<a class="btn quiet" href="#/training/wiederholen">${ic('repeat')}${st.due.length} wiederholen</a>` : `<a class="btn quiet" href="#/training/mix" ${tipA('5 Aufgaben aus den Stufen, die noch unsicher sind')}>${ic('mix')}Smart-Mix</a>`}</div></section>`;
-  /* 2 · drei ruhige Kennzahlen */
+  /* 2 · three calm metrics */
   const k = (l: string, v: string, sub: string, tip: string, extra = '') =>
     `<div class="kp" tabindex="0" ${tipA(tip)}><span class="kp-l">${l}</span><span class="kp-v">${v}</span><span class="kp-s">${sub}</span>${extra}</div>`;
   const kpis = `<div class="kps">
@@ -86,7 +86,7 @@ export function viewDash() {
     ${k('1. Versuch', fmtPct(st.f1), st.n1 < 5 ? 'letzte 7 Tage' : `${delta(st.f1, st.n0 >= 5 ? st.f0 : null, { pp: true, unit: ' Pp.' })} vs. Vorwoche`, `Anteil der letzten 7 Tage, der im ersten Versuch richtig war (${st.n1} Aufgaben). Ziel: 80 %.`)}
     ${k('Serie', `${st.streak}<small> ${st.streak === 1 ? 'Tag' : 'Tage'}</small>`, st.today.n ? 'heute dabei' : st.streak ? 'heute noch offen' : '—', 'Tage in Folge mit mindestens einer gelösten Aufgabe.')}
   </div>`;
-  /* 3 · Stufen: Name, letzte Ergebnisse, Sicherheit */
+  /* 3 · Levels: name, latest results, confidence */
   const rows = st.lv
     .map((x, j) => {
       const cells = Array.from({ length: 10 }, (_, q) => {
@@ -99,7 +99,7 @@ export function viewDash() {
     })
     .join('');
   const lvl = `<section aria-labelledby="hLv"><div class="ph"><h2 id="hLv">Stufen</h2><span class="legend" style="margin:0"><span><i class="cell r-a"></i>1. Versuch</span><span><i class="cell r-b"></i>mit Hilfe</span><span><i class="cell r-c"></i>Lösung</span></span></div><div class="lvlist">${rows}</div></section>`;
-  /* 4 · alles Weitere aufklappbar */
+  /* 4 · everything else collapsible */
   const maxE = st.errs.length ? st.errs[0][1] : 1;
   const errs = st.errs.length
     ? st.errs

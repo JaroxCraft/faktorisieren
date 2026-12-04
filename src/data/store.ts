@@ -5,7 +5,7 @@ import { LV } from '../training/levels';
 import { toast } from '../ui/overlays';
 
 export const KEY = 'faktorisieren.v3';
-/** Leerer Fortschritt */
+/** Empty progress */
 export const blank = (): Store => ({
   v: 3,
   log: [],
@@ -13,7 +13,7 @@ export const blank = (): Store => ({
   rev: [],
   set: { theme: 'system', goal: 10, goalDay: '', lastLv: 0, chaos: false },
 });
-/** Repariert/ergänzt einen geladenen Stand (ältere Versionen, fehlende Felder). */
+/** Repairs/completes a loaded state (older versions, missing fields). */
 export function fix(s: Store): Store {
   const b = blank();
   s.log = Array.isArray(s.log) ? s.log.filter((x: LogEntry) => x && typeof x.t === 'number') : [];
@@ -41,7 +41,7 @@ export function save() {
     saveOk = false;
   }
 }
-/** Speichern im Browser ein-/ausschalten (opt-in). Gibt false zurück, wenn es hier nicht geht (Sandbox). */
+/** Turn browser persistence on/off (opt-in). Returns false if not possible here (sandbox). */
 export function setPersist(on: boolean): boolean {
   if (on && !LS) {
     toast('Speichern ist hier nicht möglich. Nutze den Fortschritt-Code.', { icon: 'alert', ms: 6000 });
@@ -63,7 +63,7 @@ export function setPersist(on: boolean): boolean {
 }
 export const CODE_PRE = 'FAKT3:';
 export const toCode = () => CODE_PRE + btoa(unescape(encodeURIComponent(JSON.stringify(app.store))));
-/** Fortschritt-Code (FAKT3:…) lesen. Wirft bei ungültigem Code. */
+/** Read a progress code (FAKT3:…). Throws on an invalid code. */
 export function fromCode(c: string): Store {
   c = String(c).trim().replace(/\s+/g, '');
   if (c.startsWith(CODE_PRE)) c = c.slice(CODE_PRE.length);

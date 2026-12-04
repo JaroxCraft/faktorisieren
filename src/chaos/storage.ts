@@ -1,7 +1,7 @@
 /**
- * Speicher der Chaos-Ebene: in localStorage nur, wenn die App-Speicherung eingeschaltet ist
- * (Schlüssel 'faktorisieren.v3' existiert), sonst nur im Arbeitsspeicher (Sandbox-sicher).
- * Der Arbeitsspeicher überlebt Aus/Ein innerhalb derselben Seite.
+ * Chaos-layer storage: uses localStorage only when app persistence is enabled
+ * (key 'faktorisieren.v3' exists), otherwise memory only (sandbox-safe).
+ * Memory survives off/on within the same page.
  */
 const LS2: Storage | null = (() => {
   try {
@@ -29,5 +29,5 @@ export const pset = (k: string, v: string | number): void => {
   } catch {}
 };
 
-/** Flüchtige Merker (nur Arbeitsspeicher), z. B. ob das Keks-Banner schon erledigt ist. */
+/** Volatile flags (memory only), e.g. whether the cookie banner was dismissed. */
 export const MEMO = { cookie: false };

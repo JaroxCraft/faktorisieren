@@ -11,9 +11,9 @@ import { logTask } from '../training/session';
 import { CK, ic } from '../ui/icons';
 import { toast } from '../ui/overlays';
 
-/** Text mit Lücken ☐ */
+/** Text with gaps ☐ */
 export const gHtml = (s: string): string => T(s).replace(/☐/g, '<span class="box" aria-label="Lücke">☐</span>');
-/** Aufgabe zum Drucken */
+/** Task for printing */
 export function gStatic(it: WorksheetItem, o: WorksheetOptions): string {
   const kl = o.typ === 'mix' ? `<span class="gi-k">${GK[it.k]}</span>` : '';
   const ans =
@@ -22,7 +22,7 @@ export function gStatic(it: WorksheetItem, o: WorksheetOptions): string {
       : '<span class="line"></span>';
   return `<li>${'<div>' + kl}<div class="gi-q"><span class="m">${gHtml(it.QT)}</span>${ans}</div>${it.k === 'zerl' && o.sol !== 'direkt' ? '<div class="gi-q"><span class="line"></span></div>' : ''}</div></li>`;
 }
-/** Aufgabe mit Eingabefeldern (Online lösen) */
+/** Task with input fields (solve online) */
 export function gInter(it: WorksheetItem, o: WorksheetOptions): string {
   const id = 'g' + it.n,
     v = it.v,
@@ -41,7 +41,7 @@ export function gInter(it: WorksheetItem, o: WorksheetOptions): string {
     inp = `<span class="tf" role="radiogroup" aria-label="Stimmt die Faktorisierung?"><label><input type="radio" name="${id}" value="1">Stimmt</label><label><input type="radio" name="${id}" value="0">Stimmt nicht</label></span>`;
   return `<li class="gi ${r.st ? 'g-' + r.st : ''}" data-n="${it.n}"><div>${kl}<div class="gi-q"><span class="m">${gHtml(it.QT)}</span></div><div class="gi-in">${inp}<button class="btn xs" data-cmd="gcheck" data-n="${it.n}">Prüfen</button>${(r.tries ?? 0) >= 2 && r.st !== 'ok' ? `<button class="btn xs quiet" data-cmd="gsol" data-n="${it.n}">Lösung</button>` : ''}</div><div class="gi-fb" aria-live="polite">${r.msg || ''}</div></div></li>`;
 }
-/** Eine Aufgabe des Online-Blatts prüfen. */
+/** Check one task of the online worksheet. */
 export function gCheck(n: number): void {
   const it = app.G!.items[n],
     id = 'g' + n,
@@ -151,7 +151,7 @@ export function gScore(): void {
   const ok = Object.values(app.G!.res).filter((r) => r.st === 'ok').length;
   el.innerHTML = `<span class="dotg"></span><b>${ok}</b> / ${app.G!.items.length} gelöst`;
 }
-/** ganzes Blatt (Kopf, Aufgaben, Lösungen) */
+/** whole sheet (header, tasks, solutions) */
 export function gSheet(o: WorksheetOptions, items: WorksheetItem[], inter: boolean): string {
   const ins = o.typ !== 'mix' ? `<p class="instr">${GINS[o.typ]}</p>` : '';
   const body = `<ol class="items c${o.cols}">${items.map((it) => (inter ? gInter(it, o) : gStatic(it, o))).join('')}</ol>`;
@@ -227,7 +227,7 @@ export function viewGen(q: URLSearchParams): void {
   });
   renderSheet();
 }
-/** In die Zwischenablage kopieren; wenn blockiert (Teams), Dialog mit markiertem Text zeigen. */
+/** Copy to the clipboard; if blocked (Teams), show a dialog with pre-selected text. */
 export function copyText(s: string, ok: string): void {
   const manual = () => {
     $in('#copyT').value = s;

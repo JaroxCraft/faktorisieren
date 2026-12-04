@@ -1,10 +1,10 @@
 /**
- * Zufall. Normalerweise Math.random; für Arbeitsblätter und Beispieldaten deterministisch,
- * damit «Blatt-Nummer + Einstellungen» immer dasselbe Blatt ergeben.
+ * Randomness. Normally Math.random; deterministic for worksheets and sample data
+ * so that "sheet number + settings" always produce the same sheet.
  */
 let source: () => number = Math.random;
 
-/** Mulberry32: kleiner, schneller Pseudo-Zufallsgenerator mit Startwert. */
+/** Mulberry32: small, fast seeded pseudo-random generator. */
 export function mulberry(seed: number): () => number {
   let a = seed;
   return () => {
@@ -16,7 +16,7 @@ export function mulberry(seed: number): () => number {
   };
 }
 
-/** Führt fn mit festem Startwert aus und stellt danach Math.random wieder her. */
+/** Runs fn with a fixed seed and restores Math.random afterwards. */
 export function withSeed<T>(seed: number, fn: () => T): T {
   const prev = source;
   source = mulberry(seed);
@@ -28,7 +28,7 @@ export function withSeed<T>(seed: number, fn: () => T): T {
 }
 
 export const rand = (): number => source();
-/** Ganze Zahl von a bis b (inklusive). */
+/** Integer from a to b (inclusive). */
 export const rnd = (a: number, b: number): number => a + Math.floor(source() * (b - a + 1));
 export const pick = <T>(a: readonly T[]): T => a[Math.floor(source() * a.length)];
 export function shuffle<T>(arr: readonly T[]): T[] {
@@ -39,7 +39,7 @@ export function shuffle<T>(arr: readonly T[]): T[] {
   }
   return a;
 }
-/** Zwei verschiedene Zahlen aus [lo, hi], aufsteigend. */
+/** Two different numbers from [lo, hi], ascending. */
 export function pr(lo: number, hi: number): [number, number] {
   const a = rnd(lo, hi);
   let b = rnd(lo, hi);

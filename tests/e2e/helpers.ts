@@ -1,6 +1,6 @@
 import { expect, type Frame, type Page } from '@playwright/test';
 
-/** Sammelt Laufzeitfehler der Seite; am Testende mit expectNoErrors prüfen. */
+/** Collects runtime errors of the page; check with expectNoErrors at the end of the test. */
 export function trackErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -15,18 +15,18 @@ export function trackErrors(page: Page): string[] {
 }
 export const expectNoErrors = (errors: string[]) => expect(errors, errors.join('\n')).toEqual([]);
 
-/** Liest «x² + 7x + 12» aus dem Aufgabentext und liefert die passenden Zahlen p, q. */
+/** Reads "x² + 7x + 12" from the task text and returns the matching numbers p, q. */
 export async function solveTerm(scope: Page | Frame): Promise<[number, number]> {
   const term = (await scope.locator('#stage .term').first().textContent()) ?? '';
   const m = term.replace(/\s/g, '').match(/²\+(\d+)[a-z]\+(\d+)/);
-  if (!m) throw new Error('Kein Term gefunden: ' + term);
+  if (!m) throw new Error('No term found: ' + term);
   const b = +m[1],
     c = +m[2];
   for (let p = 1; p <= c; p++) if (c % p === 0 && p + c / p === b) return [p, c / p];
-  throw new Error('Nicht lösbar: ' + term);
+  throw new Error('Not solvable: ' + term);
 }
 
-/** Schliesst Chaos-Popups und Keks-Banner, falls vorhanden. */
+/** Closes chaos popups and the cookie banner, if present. */
 export async function calmDown(scope: Page | Frame) {
   await scope.evaluate(() => {
     const d = document.querySelector<HTMLDialogElement>('#c-dlg');

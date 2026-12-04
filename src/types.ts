@@ -1,17 +1,17 @@
-/** Ergebnis einer Aufgabe: a = 1. Versuch, b = mit Hilfe, c = mit Lösung */
+/** Result of a task: a = first try, b = with help, c = with solution */
 export type Result = 'a' | 'b' | 'c';
 export type Theme = 'system' | 'light' | 'dark';
 
 export interface LogEntry {
   t: number;
-  /** Stufe (0–6) oder 'g' für Arbeitsblatt */
+  /** Level (0–6) or 'g' for worksheet */
   lv: number | 'g';
   i: number;
   r: Result;
   term: string;
   ms: number;
   e: string[];
-  /** Beispieldaten */
+  /** Sample data */
   s?: 1;
 }
 
@@ -45,7 +45,7 @@ export interface Store {
   set: Settings;
 }
 
-/** Daten einer generierten Trainingsaufgabe (Felder je nach Stufe) */
+/** Data of a generated training task (fields depend on the level) */
 export interface TaskData {
   v: string;
   p: number;
@@ -68,7 +68,7 @@ export interface TaskData {
   step2: boolean;
   tip: number;
 }
-/** Felder, die eine Stufe nicht braucht, bleiben undefined (zur Laufzeit), sind aber als vorhanden typisiert. */
+/** Fields a level does not need stay undefined at runtime but are typed as present. */
 export type Task = TaskData;
 
 export interface Level {
@@ -76,7 +76,7 @@ export interface Level {
   title: string;
   pro?: boolean;
   help: string;
-  /** erzeugt Aufgabe Nr. i (0–4, steigende Schwierigkeit) */
+  /** Generates task no. i (0–4, increasing difficulty) */
   gen(i: number): Partial<Task>;
   view(t: Task): string;
   bind?(t: Task): void;
@@ -134,9 +134,9 @@ export interface WorksheetItem {
   k: WorksheetKind;
   key: string;
   n: number;
-  /** Aufgabentext */
+  /** Task text */
   QT: string;
-  /** Lösungstext */
+  /** Solution text */
   AT: string;
   v: string;
   p: number;

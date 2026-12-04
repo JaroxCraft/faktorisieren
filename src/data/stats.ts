@@ -4,7 +4,7 @@ import { DAY } from '../core/constants';
 import { dayKey } from '../core/format';
 import { LV } from '../training/levels';
 
-/** Punkte pro Ergebnis für die «Sicherheit» einer Stufe */
+/** Points per result for the "confidence" of a level */
 export const SC: Record<Result, number> = { a: 1, b: 0.5, c: 0 };
 
 export interface Day {
@@ -23,7 +23,7 @@ export interface LevelStat {
   n: number;
 }
 
-/** Alle Kennzahlen für Übersicht, Navigation und Smart-Mix. */
+/** All metrics for the overview, navigation and smart mix. */
 export function stats() {
   const L = app.store.log,
     now = Date.now(),

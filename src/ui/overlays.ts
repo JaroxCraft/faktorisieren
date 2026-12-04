@@ -12,7 +12,7 @@ import { ic, type IconName } from './icons';
 import type { WorksheetType } from '../types';
 import { KEYS, viewSettings } from '../views/settings';
 
-/* DOM-Elemente erst bei Bedarf holen, damit das Modul auch ohne DOM (Unit-Tests) importierbar ist. */
+/* Fetch DOM elements lazily so the module can be imported without a DOM (unit tests). */
 const tipEl = () => $('#tip');
 let tipFor: Element | null = null;
 export function showTip(el: Element): void {
@@ -41,7 +41,7 @@ export interface ToastOptions {
   ms?: number;
   action?: { label: string; fn: () => void };
 }
-/** Kurze Meldung unten rechts, optional mit Aktion (z. B. «Rückgängig»). */
+/** Short message at the bottom right, optionally with an action (e.g. "Rückgängig"). */
 export function toast(msg: string, { icon = 'check', action, ms = 4000 }: ToastOptions = {}): void {
   const t = document.createElement('div');
   t.className = 'toast';
@@ -74,7 +74,7 @@ export interface Command {
 }
 let palSel = 0,
   palItems: Command[] = [];
-/** Alle Befehle der Befehlssuche */
+/** All commands of the command palette */
 export function cmds(): Command[] {
   const st = stats(),
     go2 = (h: string) => () => go(h);

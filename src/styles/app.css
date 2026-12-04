@@ -1,16 +1,16 @@
 /* ───────────────────────────────────────────────────────────────────────────
    DESIGN NOTES
-   Surface   Operate (Training, Generator) + Monitor (Übersicht). Kein Hero.
-   Question  Übersicht: «Wo stehe ich, und was übe ich als Nächstes?»
-   World     Karoheft, Merkkasten-Rot, Füllerblau. Arbeitsblatt = echtes Papier (immer hell).
-   Type      Lexend (UI, Zahlen tabellarisch), STIX Two italic nur für Variablen.
-   Colour    Grau für Ruhe, Grün = sicher, Amber = mit Hilfe, Rot = Lösung gebraucht.
-             Intensität wächst zum Problem hin (dashboard-design: perception).
-   Motion    Nur Zustandswechsel: Rechteck wächst mit, Rückmeldung, Punkt füllt sich.
-             ease-out cubic-bezier(.23,1,.32,1), ≤ 320 ms, reduced-motion = aus.
+   Surface   Operate (training, generator) + Monitor (overview). No hero.
+   Question  Overview: "Where am I, and what should I practise next?"
+   World     Squared exercise book, red key-fact boxes, fountain-pen blue. Worksheet = real paper (always light).
+   Type      Lexend (UI, tabular figures), STIX Two italic for variables only.
+   Colour    Grey for calm, green = confident, amber = with help, red = solution needed.
+             Intensity grows towards the problem (dashboard-design: perception).
+   Motion    State changes only: rectangle grows, feedback, dot fills.
+             ease-out cubic-bezier(.23,1,.32,1), ≤ 320 ms, reduced-motion = off.
    Sources   Impeccable craft-floor/operate/delight · Emil Kowalski design-eng ·
              Vercel Web Interface Guidelines · dashboard-design (Otabek) · Anthropic frontend-design
-   Deviation Matrix-Zellen zeigen Ergebnis statt Wert: klassierte Stufen statt Rampe.
+   Deviation Matrix cells show results instead of values: classed tiers instead of a ramp.
    ─────────────────────────────────────────────────────────────────────────── */
 :root {
   color-scheme: light dark;
@@ -198,7 +198,7 @@ kbd {
   color: var(--mute);
 }
 
-/* ── App-Gerüst ─────────────────────────────────────────── */
+/* ── App shell ─────────────────────────────────────────── */
 .app {
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr);
@@ -498,7 +498,7 @@ kbd {
   }
 }
 
-/* ── Bausteine ─────────────────────────────────────────── */
+/* ── Building blocks ─────────────────────────────────────────── */
 .panel {
   background: var(--card);
   border: 1px solid var(--line);
@@ -708,7 +708,7 @@ kbd {
   color: var(--faint);
 }
 
-/* ── Übersicht ─────────────────────────────────────────── */
+/* ── Overview ─────────────────────────────────────────── */
 .dash {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -968,7 +968,7 @@ kbd {
   height: 14px;
   border-radius: 3px;
 }
-/* Fehlerbild */
+/* Error chart */
 .err {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -1053,7 +1053,7 @@ kbd {
 .spark rect.now {
   fill: var(--acc);
 }
-/* Listen */
+/* Lists */
 .list {
   display: grid;
   margin: 0;
@@ -1140,7 +1140,7 @@ kbd {
   flex: 1 1 280px;
 }
 
-/* ── Übersicht (ruhig) ─────────────────────────────────── */
+/* ── Overview (calm) ─────────────────────────────────── */
 .dash2 {
   display: grid;
   gap: 28px;
@@ -2205,7 +2205,7 @@ fieldset.fld {
   accent-color: var(--blue);
 }
 
-/* ── Wissen ─────────────────────────────────────────── */
+/* ── Knowledge ─────────────────────────────────────────── */
 .kn {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2254,7 +2254,7 @@ fieldset.fld {
   width: 5em;
 }
 
-/* ── Einstellungen ─────────────────────────────────────── */
+/* ── Settings ─────────────────────────────────────── */
 .set {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

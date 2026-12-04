@@ -1,5 +1,5 @@
-/* ── Ton (WebAudio, erst nach erster Interaktion), Sprachausgabe, Chiptune-Musik ──
-   Alle Geräusche sind synthetisch (keine Dateien, keine Lizenzen). */
+/* ── Sound (WebAudio, only after the first interaction), speech, chiptune music ──
+   All sounds are synthesized (no files, no licensing). */
 import type { Base } from './context';
 import { pget, pset } from './storage';
 import { L, pk, r } from './util';
@@ -225,7 +225,7 @@ export function createAudio(b: Base) {
       if (!on(5)) return;
       for (let i = 0; i < 8; i++) noise(i * 0.035, 0.03, { type: 'bandpass', f: 1800, q: 1, vol: 0.05 + i * 0.006 });
     },
-    /** Rechti brabbelt (Länge je nach Text). */
+    /** Rechti babbles (length depends on the text). */
     gib(t: string) {
       if (!on(5)) return;
       const n = Math.min(36, String(t).replace(/<[^>]+>/g, '').length);
@@ -258,7 +258,7 @@ export function createAudio(b: Base) {
     ].forEach((ch, i) => ch.forEach((f) => tone(f, i * 0.18, i === 3 ? 0.7 : 0.16, 'square', 0.04)));
   };
 
-  /* ── Hintergrundmusik (Chiptune, selbst komponiert), ab Stufe 9, erst nach erster Interaktion ── */
+  /* ── Background music (chiptune, own composition), from level 9, only after the first interaction ── */
   let MUS = pget('chaos.music') !== '0',
     musOn = false,
     musT = 0,
@@ -293,7 +293,7 @@ export function createAudio(b: Base) {
     musOn = false;
     life.clear(musT);
   }
-  /** Musik-Schalter umlegen; liefert den neuen Zustand. */
+  /** Toggle music; returns the new state. */
   function toggleMus(): boolean {
     MUS = !MUS;
     pset('chaos.music', MUS ? '1' : '0');
@@ -303,7 +303,7 @@ export function createAudio(b: Base) {
   }
   const musEnabled = () => MUS;
 
-  /** Alles verstummen lassen (bei stop()). */
+  /** Silence everything (on stop()). */
   function close(): void {
     stopMus();
     try {

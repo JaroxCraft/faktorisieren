@@ -5,12 +5,12 @@ import { M, T } from './format';
 
 export interface Verdict {
   ok?: boolean;
-  /** weicher Hinweis (zählt nicht als Fehlversuch) */
+  /** soft hint (does not count as a failed attempt) */
   soft?: boolean;
   msg: string;
 }
 
-/** Prüft zwei Zahlen p, q gegen x² + bx + c und erklärt den Fehler. */
+/** Checks two numbers p, q against x² + bx + c and explains the mistake. */
 export function judge(p: number, q: number, b: number, c: number): Verdict {
   const P = p * q,
     S2 = p + q;
@@ -47,7 +47,7 @@ export type Parsed =
   | { kind: 'plus'; p: number; q: number }
   | { kind: 'prod'; p: number; q: number; twice: boolean };
 
-/** Liest eine Eingabe wie «(x+3)(x−4)», «(x+5)^2» oder «(x+3)+(x+4)». */
+/** Parses input such as "(x+3)(x−4)", "(x+5)^2" or "(x+3)+(x+4)". */
 export function parseProd(str: string, v: string): Parsed {
   const s = str
     .toLowerCase()
@@ -91,7 +91,7 @@ export function parseProd(str: string, v: string): Parsed {
 export const probeTxt = (v: string, p: number, q: number): string =>
   `${M(prod(v, p, q))} = ${M(`${v}²${lin(v, q)}${lin(v, p)}${sg(p * q)}`)} = ${M(tri(v, p + q, p * q))}`;
 
-/** Prüft eine Produkt-Eingabe gegen x² + bx + c. */
+/** Checks a product input against x² + bx + c. */
 export function checkProd(str: string, t: { v: string; b: number; c: number }): Verdict {
   const { v, b, c } = t,
     r = parseProd(str, v);

@@ -1,0 +1,32 @@
+import { expect, type Frame, type Page } from '@playwright/test';
+
+/** Sammelt Laufzeitfehler der Seite; am Testende mit expectNoErrors prüfen. */
+export function trackErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/fonts\.g|youtube|ERR_|favicon|Failed to load resource|Permissions policy|print\(\)/i.test(m.text()))
+      errors.push('console: ' + m.text());
+  });
+  return errors;
+}
+export const expectNoErrors = (errors: string[]) => expect(errors, errors.join('\n')).toEqual([]);
+
+/** Liest «x² + 7x + 12» aus dem Aufgabentext und liefert die passenden Zahlen p, q. */
+export async function solveTerm(scope: Page | Frame): Promise<[number, number]> {
+  const term = (await scope.locator('#stage .term').first().textContent()) ?? '';
+  const m = term.replace(/\s/g, '').match(/²\+(\d+)[a-z]\+(\d+)/);
+  if (!m) throw new Error('Kein Term gefunden: ' + term);
+  const b = +m[1], c = +m[2];
+  for (let p = 1; p <= c; p++) if (c % p === 0 && p + c / p === b) return [p, c / p];
+  throw new Error('Nicht lösbar: ' + term);
+}
+
+/** Schliesst Chaos-Popups und Keks-Banner, falls vorhanden. */
+export async function calmDown(scope: Page | Frame) {
+  await scope.evaluate(() => {
+    const d = document.querySelector<HTMLDialogElement>('#c-dlg');
+    if (d?.open) d.close();
+    document.querySelector('.c-cookie')?.remove();
+  });
+}

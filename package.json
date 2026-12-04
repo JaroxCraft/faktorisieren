@@ -14,7 +14,6 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
-  "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
@@ -30,5 +29,10 @@
     "vitest": "^5.1.2"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JaroxCraft/faktorisieren.git"
+  },
+  "homepage": "https://jaroxcraft.github.io/faktorisieren/"
 }

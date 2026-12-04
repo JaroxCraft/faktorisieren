@@ -15,16 +15,32 @@ import { init as initOverlays } from './ui/overlays';
 import { init as initActions } from './app/actions';
 import './styles/app.css';
 
-
-
 function start(): void {
-$('#palIc').innerHTML=ic('search');
-$('#sideHint').innerHTML=`<kbd>${isMac?'⌘':'Ctrl'} K</kbd> Suchen · <kbd>?</kbd> Kürzel`;
-applyTheme();
-addEventListener('hashchange',()=>{if(app.navLock||location.hash===app.ROUTE)return;app.ROUTE=location.hash||'#/uebersicht';route()});
-document.addEventListener('click',e=>{const a=tgt(e).closest('a[href^="#/"]');if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(a.getAttribute('href')!)},true);
-addEventListener('storage',e=>{if(app.persist&&e.key===KEY){app.store=load();renderSide()}});
-route();
+  $('#palIc').innerHTML = ic('search');
+  $('#sideHint').innerHTML = `<kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd> Suchen · <kbd>?</kbd> Kürzel`;
+  applyTheme();
+  addEventListener('hashchange', () => {
+    if (app.navLock || location.hash === app.ROUTE) return;
+    app.ROUTE = location.hash || '#/uebersicht';
+    route();
+  });
+  document.addEventListener(
+    'click',
+    (e) => {
+      const a = tgt(e).closest('a[href^="#/"]');
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      go(a.getAttribute('href')!);
+    },
+    true,
+  );
+  addEventListener('storage', (e) => {
+    if (app.persist && e.key === KEY) {
+      app.store = load();
+      renderSide();
+    }
+  });
+  route();
 }
 
 // Reihenfolge wie in der ursprünglichen Ein-Datei-Version

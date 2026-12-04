@@ -29,7 +29,9 @@ export function judge(p: number, q: number, b: number, c: number): Verdict {
   }
   if (S2 === b) {
     E('produkt');
-    return { msg: `Die Summe stimmt: ${Nn(p)} + ${Nn(q)} = ${Nn(b)}. Aber ${Nn(p)} · ${Nn(q)} = ${Nn(P)}, gesucht ist ${Nn(c)}.` };
+    return {
+      msg: `Die Summe stimmt: ${Nn(p)} + ${Nn(q)} = ${Nn(b)}. Aber ${Nn(p)} · ${Nn(q)} = ${Nn(P)}, gesucht ist ${Nn(c)}.`,
+    };
   }
   E('beide');
   return {
@@ -99,7 +101,10 @@ export function checkProd(str: string, t: { v: string; b: number; c: number }): 
     case 'badVar':
       return { soft: true, msg: `In dieser Aufgabe heisst die Variable ${T(v)}, nicht ${T(r.v)}.` };
     case 'sum':
-      return { soft: true, msg: `Das ist eine Summe. Gesucht ist ein <b>Produkt</b> aus zwei Klammern, z.&nbsp;B. ${M(`(${v} + 3)(${v} + 4)`)}.` };
+      return {
+        soft: true,
+        msg: `Das ist eine Summe. Gesucht ist ein <b>Produkt</b> aus zwei Klammern, z.&nbsp;B. ${M(`(${v} + 3)(${v} + 4)`)}.`,
+      };
     case 'bad':
       return {
         soft: true,

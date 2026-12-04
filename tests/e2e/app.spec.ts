@@ -16,7 +16,9 @@ test('alle Ansichten laden ohne Fehler @mobile', async ({ page }) => {
     await page.locator(`a.nv[href="${href}"]`).click();
     await expect(page.locator('h1')).toHaveText(title);
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize()!.width,
+  );
   expectNoErrors(errors);
 });
 
@@ -49,7 +51,9 @@ test('jede Stufe lässt sich bis zur Lösung durchspielen', async ({ page }) => 
           await sol.click();
           break;
         }
-        const choice = page.locator('#stage [data-act=say]:not([disabled]), #stage [data-act=sq], #stage [data-act=err]:not([disabled])');
+        const choice = page.locator(
+          '#stage [data-act=say]:not([disabled]), #stage [data-act=sq], #stage [data-act=err]:not([disabled])',
+        );
         if (await choice.count()) await choice.nth(round % (await choice.count())).click();
         for (const input of await page.locator('#stage input:not([readonly])').all()) {
           const ph = (await input.getAttribute('placeholder')) ?? '';

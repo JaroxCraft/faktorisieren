@@ -1,3 +1,4 @@
+import { initChaos } from './app/chaos-toggle';
 import { go, renderSide, route } from './app/router';
 import { app } from './app/state';
 import { $, tgt } from './core/dom';
@@ -35,3 +36,4 @@ initSettings();
 initOverlays();
 initActions();
 start();
+initChaos();

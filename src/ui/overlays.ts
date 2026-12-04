@@ -1,3 +1,4 @@
+import { chaosOn, toggleChaos } from '../app/chaos-toggle';
 import { doSample, setTheme, unsample } from '../app/actions';
 import { VIEWS, go } from '../app/router';
 import { app } from '../app/state';
@@ -44,6 +45,7 @@ export function cmds(): Command[]{
    {l:'Fortschritt-Code',i:'copy' as const,h:'Daten',run:()=>{go('#/einstellungen');setTimeout(()=>$('#codeP')?.scrollIntoView({block:'center'}),50)}},
    ...(LS?[{l:app.persist?'Speichern ausschalten':'Fortschritt speichern',i:(app.persist?'trash':'download') as IconName,h:'Daten',run:()=>{setPersist(!app.persist);if(app.curView==='einstellungen')viewSettings()}}]:[]),
    st.sample?{l:'Beispieldaten entfernen',i:'trash' as const,h:'Daten',run:unsample}:{l:'Beispieldaten laden',i:'spark' as const,h:'Daten',run:doSample},
+   {l:chaosOn()?'Chaos-Modus ausschalten':'Chaos-Modus einschalten 🔥',i:'flame' as const,h:'Darstellung',run:()=>void toggleChaos()},
    {l:'Tastenkürzel',i:'keyboard' as const,h:'Hilfe',run:openKeys}];
 }
 const norm=(s: string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');

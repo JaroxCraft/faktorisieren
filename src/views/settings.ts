@@ -1,3 +1,4 @@
+import { PATCHNOTES, VERSION } from '../content/patchnotes';
 import { topbar } from '../app/router';
 import { app } from '../app/state';
 import { DAY } from '../core/constants';
@@ -15,7 +16,8 @@ export const KEYS: [string, string][]=[[`${isMac?'⌘':'Ctrl'} K`,'Befehle suche
 export function viewSettings(): void{
   const t=app.store.set.theme;
   $('#main').innerHTML=topbar('Einstellungen')+`<div class="set">
-   <section class="panel"><h2>Darstellung</h2><div class="seg" role="radiogroup" aria-label="Farbschema">${([['system','monitor','System'],['light','sun','Hell'],['dark','moon','Dunkel']] as const).map(([v,i,l])=>`<button data-cmd="theme" data-v="${v}" aria-pressed="${t===v}">${ic(i)}${l}</button>`).join('')}</div></section>
+   <section class="panel"><h2>Darstellung</h2><div class="seg" role="radiogroup" aria-label="Farbschema">${([['system','monitor','System'],['light','sun','Hell'],['dark','moon','Dunkel']] as const).map(([v,i,l])=>`<button data-cmd="theme" data-v="${v}" aria-pressed="${t===v}">${ic(i)}${l}</button>`).join('')}</div>
+     <label class="chk"><input type="checkbox" id="chaosC"${app.store.set.chaos?' checked':''}>Chaos-Modus 🔥 <span class="note">(Farben, Popups, Geräusche, Rechti)</span></label></section>
    <section class="panel"><h2>Tagesziel</h2><div class="row"><div class="stepper"><button data-cmd="goal" data-d="-1" aria-label="Ziel verringern">−</button><output id="goalO">${app.store.set.goal}</output><button data-cmd="goal" data-d="1" aria-label="Ziel erhöhen">+</button></div><span class="note">Aufgaben pro Tag</span></div></section>
    <section class="panel"><h2>Speichern</h2>
      <label class="chk"><input type="checkbox" id="persistC"${app.persist?' checked':''}${LS?'':' disabled'}>Fortschritt in diesem Browser speichern</label>
@@ -24,6 +26,7 @@ export function viewSettings(): void{
    <section class="panel" id="codeP"><h2>Fortschritt-Code</h2><p class="note" style="margin:0">Funktioniert überall: Code kopieren, irgendwo ablegen und später hier wieder einfügen.</p>
      <div class="row"><button class="btn s quiet" data-cmd="showCode">${ic('copy')}Code erzeugen</button><button class="btn s quiet" data-cmd="loadCode">${ic('upload')}Code laden</button></div>
      <textarea id="codeT" class="codebox" rows="4" placeholder="FAKT3:…" aria-label="Fortschritt-Code" spellcheck="false"></textarea></section>
+   <section class="panel"><h2>Neuigkeiten <span class="note">v${VERSION}</span></h2><div class="news" tabindex="0" aria-label="Änderungen">${PATCHNOTES.map(([v,t,items])=>`<section><h3><span>v${v}</span>${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div></section>
    <section class="panel"><h2>Tastenkürzel</h2><div class="keys">${KEYS.map(([k,l])=>`<span>${k.split(' dann ').map(x=>`<kbd>${x}</kbd>`).join(' dann ')}</span><span class="note">${l}</span>`).join('')}</div></section>
   </div>`;
 }

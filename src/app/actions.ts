@@ -1,3 +1,4 @@
+import { setChaos, toggleChaos } from './chaos-toggle';
 import type { Theme } from '../types';
 import { go, renderSide, route } from './router';
 import { app } from './state';
@@ -16,7 +17,7 @@ export function unsample(): void{app.store.log=app.store.log.filter(x=>!x.s);app
 let gPending=0;
 
 export function init(): void {
-document.addEventListener('change',e=>{const t=e.target as HTMLInputElement;if(t.id==='persistC'){if(!setPersist(t.checked))t.checked=false;viewSettings()}});
+document.addEventListener('change',e=>{const t=e.target as HTMLInputElement;if(t.id==='persistC'){if(!setPersist(t.checked))t.checked=false;viewSettings()}else if(t.id==='chaosC')void setChaos(t.checked)});
 document.addEventListener('click',e=>{
   const a=tgt(e).closest<HTMLElement>('[data-act]');
   if(a&&a.closest('#stage')){
@@ -30,6 +31,7 @@ document.addEventListener('click',e=>{
   }
   const c=tgt(e).closest<HTMLElement>('[data-cmd]');if(!c)return;const k=c.dataset.cmd;
   if(k==='palette')openPal();
+  else if(k==='chaos')void toggleChaos();
   else if(k==='closeKeys')$<HTMLDialogElement>('#keys').close();
   else if(k==='sample')doSample();
   else if(k==='unsample')unsample();

@@ -7,6 +7,10 @@ updates:
     groups:
       dev:
         patterns: ['*']
+    ignore:
+      # typescript-eslint unterstützt TypeScript 7 noch nicht (peer: <6.1). Wieder freigeben, sobald es das tut.
+      - dependency-name: typescript
+        versions: ['>=6.1']
   - package-ecosystem: github-actions
     directory: /
     schedule:

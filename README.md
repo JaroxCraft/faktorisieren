@@ -51,7 +51,10 @@ tests/
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: checks, build, E2E tests, then deploy to GitHub Pages. Pull requests are checked only.
+Two workflows:
+
+- `.github/workflows/check.yml` runs on every push and pull request: types, lint, formatting, unit tests, build and E2E tests.
+- `.github/workflows/deploy.yml` builds and deploys to GitHub Pages only after a successful check run on `main` (or manually via _Run workflow_).
 
 ## Changelog
 
